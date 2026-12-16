@@ -84,34 +84,37 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 @keyframes pulse{0%,100%{box-shadow:0 0 12px rgba(236,232,226,.12),inset 0 0 6px rgba(236,232,226,.05)}50%{box-shadow:0 0 24px rgba(236,232,226,.3),inset 0 0 10px rgba(236,232,226,.1)}}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.06em;color:var(--ink);border:1px dashed #555;border-radius:6px;padding:1px 6px}
 
-/* bento tiles */
-.bento{width:100%;margin-top:28px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;text-align:left}
-.tile{position:relative;display:flex;flex-direction:column;border-radius:18px;padding:16px;background:linear-gradient(160deg,rgba(30,28,26,.78),rgba(14,13,12,.86));border:1px solid rgba(255,235,210,.09);color:inherit;text-decoration:none;font:inherit;text-align:left;cursor:pointer;overflow:hidden;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+/* bento tiles: everything centered and mirrored */
+.bento{width:100%;margin-top:28px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:18px;padding:16px 10px;background:linear-gradient(160deg,rgba(30,29,28,.80),rgba(15,15,14,.88));border:1px solid rgba(240,230,210,.09);color:inherit;text-decoration:none;font:inherit;cursor:pointer;overflow:hidden;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .3s,box-shadow .3s;opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.45s + var(--i)*.07s)}
 .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 47%,rgba(240,232,210,.05) 51%,transparent 60%) no-repeat;background-size:300% 100%;background-position:var(--sx,100%) 0;transition:background-position .5s}
-.tile:hover{border-color:rgba(255,225,190,.22);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.tile:hover{border-color:rgba(240,230,210,.22);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .tile:active{transform:perspective(800px) scale(.98)}
 .tile:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.tile .arr{position:absolute;top:14px;right:14px;width:18px;height:18px;stroke:var(--soft);fill:none;stroke-width:1.8;transition:transform .3s,stroke .3s}
-.tile:hover .arr{transform:translate(2px,-2px);stroke:var(--ink)}
-.kick{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.wide{grid-column:span 6;padding:20px 18px;min-height:120px;justify-content:flex-end;background:radial-gradient(120% 140% at 100% 0%,rgba(200,180,130,.10),transparent 55%),linear-gradient(160deg,rgba(32,29,26,.85),rgba(14,13,12,.9));border-color:rgba(240,225,190,.13)}
-.wide .kick{margin-bottom:auto}
-.wide .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:18px}
-.sub{font-size:13.5px;color:var(--soft);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.soc{grid-column:span 2;padding:14px 12px 13px;min-height:138px}
-.soc .ico{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;margin-bottom:auto}
+.kick{position:relative;z-index:1;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.wide{grid-column:span 6;padding:18px 16px 20px;background:radial-gradient(90% 120% at 50% 0%,rgba(220,205,160,.08),transparent 60%),linear-gradient(160deg,rgba(32,31,29,.86),rgba(15,15,14,.9));border-color:rgba(240,225,190,.13)}
+.col{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:330px;margin:14px auto 16px}
+.col img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;filter:brightness(.85) saturate(.75);border:1px solid rgba(255,255,255,.06);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+.col img:nth-child(1){transform:rotate(-3deg) translateY(4px)}.col img:nth-child(2){transform:rotate(-1deg)}
+.col img:nth-child(3){transform:rotate(1deg)}.col img:nth-child(4){transform:rotate(3deg) translateY(4px)}
+.wide:hover .col img{filter:brightness(.95) saturate(.85)}
+.wide .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.sub{font-size:13.5px;color:var(--soft);margin-top:6px}
+.soc{grid-column:span 2;min-height:150px;padding:16px 6px 14px}
+.soc .ico{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center}
 .soc .ico svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.9}
 .soc .ico svg.f{fill:var(--ink);stroke:none}
-.num{font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:14px}
-.name{font-size:14px;font-weight:700;margin-top:6px;line-height:1.15}
-.hd{font-size:11.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.half{grid-column:span 3;min-height:118px}
-.half .mid{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:auto;line-height:1.1}
-.code{align-self:flex-start;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.12em;color:var(--ink);border:1px dashed rgba(230,220,190,.35);border-radius:7px;padding:3px 8px;background:rgba(230,220,190,.05)}
-.deal .bimg{position:absolute;right:0;top:0;width:52%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(.8) saturate(.7);-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);pointer-events:none}
-.deal .kick,.deal .mid,.deal .code{position:relative;z-index:1}
-.deal .kick{white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.num{font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:14px}
+.hd{font-size:12.5px;font-weight:700;margin-top:7px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.topic{font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:3px;line-height:1.2}
+.half{grid-column:span 3;min-height:150px;padding:16px 10px}
+.ph .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.6);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 50%,rgba(10,10,10,.25),rgba(10,10,10,.7));pointer-events:none;z-index:0}
+.ph:hover .bg{filter:brightness(.55) saturate(.7);transform:scale(1.04)}
+.half .mid{position:relative;z-index:1;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:12px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.pill{position:relative;z-index:1;margin-top:12px;font-size:12px;letter-spacing:.02em;color:var(--ink);border:1px solid rgba(240,230,210,.28);border-radius:8px;padding:4px 9px;background:rgba(15,15,14,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;border-style:dashed}
 .brand{animation:up .8s cubic-bezier(.2,.7,.2,1) forwards,glow 5s ease-in-out 1.5s infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 0 rgba(220,205,160,0)}50%{box-shadow:0 0 30px rgba(220,205,160,.10)}}
 
@@ -163,42 +166,41 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
   <div class="bento">
     <button class="tile brand wide" style="--i:0" type="button" id="forBrands" aria-haspopup="dialog">
       <span class="kick">Work with me</span>
+      <span class="col" aria-hidden="true"><img src="img/c1.jpg" alt=""><img src="img/c2.jpg" alt=""><img src="img/c3.jpg" alt=""><img src="img/c4.jpg" alt=""></span>
       <span class="big">For brands</span>
       <span class="sub">Media kit &amp; stats on request</span>
-      <svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
     </button>
 
-    <a class="tile soc" style="--i:1" href="https://www.instagram.com/nina.instynct" target="_blank" rel="noopener">
+    <a class="tile soc" style="--i:1" href="https://www.instagram.com/nina.instynct" target="_blank" rel="noopener" aria-label="Instagram @nina.instynct, 28k+ followers">
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="#ece8e2" stroke="none"/></svg></span>
       <span class="num">28k+</span>
-      <span class="name">Instagram</span>
       <span class="hd">@nina.instynct</span>
+      <span class="topic">&nbsp;</span>
     </a>
-    <a class="tile soc" style="--i:2" href="https://www.tiktok.com/@nina.muaythai" target="_blank" rel="noopener">
-      <span class="ico"><svg class="f" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5Z"/></svg></span>
-      <span class="num">30k+</span>
-      <span class="name">Muay Thai</span>
-      <span class="hd">@nina.muaythai</span>
-    </a>
-    <a class="tile soc" style="--i:3" href="https://www.tiktok.com/@nina.instynct" target="_blank" rel="noopener">
+    <a class="tile soc" style="--i:2" href="https://www.tiktok.com/@nina.instynct" target="_blank" rel="noopener" aria-label="TikTok @nina.instynct, Bike and Gym, 8k+ followers">
       <span class="ico"><svg class="f" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5Z"/></svg></span>
       <span class="num">8k+</span>
-      <span class="name">Bike &amp; Gym</span>
       <span class="hd">@nina.instynct</span>
+      <span class="topic">Bike &amp; Gym</span>
+    </a>
+    <a class="tile soc" style="--i:3" href="https://www.tiktok.com/@nina.muaythai" target="_blank" rel="noopener" aria-label="TikTok @nina.muaythai, Muay Thai, 30k+ followers">
+      <span class="ico"><svg class="f" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5Z"/></svg></span>
+      <span class="num">30k+</span>
+      <span class="hd">@nina.muaythai</span>
+      <span class="topic">Muay Thai</span>
     </a>
 
-    <a class="tile deal half" style="--i:4" href="https://collabs.shop/x8bsat" target="_blank" rel="noopener">
-      <img class="bimg" src="img/boot.jpg" alt="" aria-hidden="true">
+    <a class="tile half ph" style="--i:4" href="https://collabs.shop/x8bsat" target="_blank" rel="noopener">
+      <img class="bg" src="img/boot.jpg" alt="" aria-hidden="true">
       <span class="kick">Allgoal · 10% off</span>
       <span class="mid">Bike Boots</span>
-      <span class="code">NINAR7</span>
-      <svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <span class="pill code">NINAR7</span>
     </a>
-    <a class="tile mail half" style="--i:5" href="mailto:nina@instynct.ch">
+    <a class="tile half ph" style="--i:5" href="mailto:nina@instynct.ch">
+      <img class="bg" src="img/contact.jpg" alt="" aria-hidden="true">
       <span class="kick">Contact</span>
       <span class="mid">Pull up ;)</span>
-      <span class="sub">nina@instynct.ch</span>
-      <svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <span class="pill">nina@instynct.ch</span>
     </a>
   </div>
 
