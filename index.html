@@ -137,7 +137,14 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 .gear{grid-column:span 6;cursor:default;padding:18px 14px 14px}
 .gear .shot{position:relative;width:100%;max-width:360px;aspect-ratio:4/5;margin:14px auto 6px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
 .gear .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.85) saturate(.8);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.gear:hover .shot img{transform:scale(1.03)}
+.tags{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tags path{fill:none;stroke:rgba(240,232,215,.55);stroke-width:1.6}
+.tags path.sh{stroke:#fff8e8;stroke-width:2.2;stroke-dasharray:46 900;stroke-dashoffset:946;stroke-linecap:round;opacity:.9;animation:sh 3.6s linear infinite;filter:drop-shadow(0 0 4px rgba(255,240,200,.8))}
+@keyframes sh{0%{stroke-dashoffset:946;opacity:0}8%{opacity:.9}55%{stroke-dashoffset:0;opacity:.9}62%,100%{stroke-dashoffset:0;opacity:0}}
+.tags circle{fill:#f3ece0}
+.tags circle.pu{fill:none;stroke:rgba(243,236,224,.7);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pu 3.6s ease-out infinite}
+@keyframes pu{0%{transform:scale(.6);opacity:.9}60%,100%{transform:scale(2.2);opacity:0}}
+.tags text{font:600 23px "Inter Tight",system-ui,sans-serif;fill:#f3ece0;letter-spacing:.01em;paint-order:stroke;stroke:rgba(10,10,10,.55);stroke-width:4px}
 .gear .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:10px}
 .gl{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:16px}
 .gl a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 6px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid #2c2c2b;color:inherit;text-decoration:none;transition:border-color .3s,background .3s}
@@ -238,7 +245,7 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
     <div class="tile gear" style="--i:6">
       <span class="kick">What I ride in</span>
       <span class="big">Bike gear</span>
-      <span class="shot"><img src="img/r7.jpg" alt="Nina on her black Yamaha R7" loading="lazy"></span>
+      <span class="shot"><img src="img/r7.jpg" alt="Nina on her black Yamaha R7" loading="lazy"><svg class="tags" viewBox="0 0 720 900" aria-hidden="true"><path d="M16 114 H199 L285 165"/><path class="sh" style="animation-delay:0.00s" d="M16 114 H199 L285 165"/><path d="M16 234 H159 L248 292"/><path class="sh" style="animation-delay:0.45s" d="M16 234 H159 L248 292"/><path d="M16 344 H145 L172 370"/><path class="sh" style="animation-delay:0.90s" d="M16 344 H145 L172 370"/><path d="M16 449 H109 L160 472"/><path class="sh" style="animation-delay:1.35s" d="M16 449 H109 L160 472"/><path d="M16 659 H98 L162 585"/><path class="sh" style="animation-delay:1.80s" d="M16 659 H98 L162 585"/><path d="M704 709 H575 L430 560"/><path class="sh" style="animation-delay:2.25s" d="M704 709 H575 L430 560"/><circle class="pu" style="animation-delay:0.00s" cx="285" cy="165" r="9"/><circle cx="285" cy="165" r="4.5"/><circle class="pu" style="animation-delay:0.45s" cx="248" cy="292" r="9"/><circle cx="248" cy="292" r="4.5"/><circle class="pu" style="animation-delay:0.90s" cx="172" cy="370" r="9"/><circle cx="172" cy="370" r="4.5"/><circle class="pu" style="animation-delay:1.35s" cx="160" cy="472" r="9"/><circle cx="160" cy="472" r="4.5"/><circle class="pu" style="animation-delay:1.80s" cx="162" cy="585" r="9"/><circle cx="162" cy="585" r="4.5"/><circle class="pu" style="animation-delay:2.25s" cx="430" cy="560" r="9"/><circle cx="430" cy="560" r="4.5"/><text x="16" y="105" text-anchor="start">Distinct Designs</text><text x="16" y="225" text-anchor="start">La Moto Vita</text><text x="16" y="335" text-anchor="start">Alpinestars</text><text x="16" y="440" text-anchor="start">Vanucci</text><text x="16" y="650" text-anchor="start">Allgoal</text><text x="704" y="700" text-anchor="end">Yamaha R7</text></svg></span>
       <div class="gl">
         <a href="https://www.yamaha-motor.eu/ch/de/motorcycles/supersport/pdp.ssr.html/r7/" target="_blank" rel="noopener" data-umami-event="Socials: Gear Bike"><span class="t">Bike</span><b>Yamaha R7 · 2022</b><span class="h">yamaha-motor.eu</span></a>
         <a href="https://www.agv.com/ch/de/pista-gp-rr.html" target="_blank" rel="noopener" data-umami-event="Socials: Gear Helmet"><span class="t">Helmet</span><b>AGV Pista</b><span class="h">agv.com</span></a>
