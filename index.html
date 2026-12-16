@@ -84,8 +84,16 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 @keyframes pulse{0%,100%{box-shadow:0 0 12px rgba(236,232,226,.12),inset 0 0 6px rgba(236,232,226,.05)}50%{box-shadow:0 0 24px rgba(236,232,226,.3),inset 0 0 10px rgba(236,232,226,.1)}}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.06em;color:var(--ink);border:1px dashed #555;border-radius:6px;padding:1px 6px}
 
-.fan figure{cursor:zoom-in;pointer-events:auto}
-.fan figure:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fan{transition:height .9s cubic-bezier(.6,0,.3,1) .55s}
+.fan.fold{height:80px}
+.fan.fold figure{animation:fold 1s cubic-bezier(.6,0,.4,1) forwards;animation-delay:calc((2 - var(--a))*.08s)}
+.fan.gone figure{display:none}
+@keyframes fold{from{opacity:1;transform:translateX(calc(var(--k)*var(--sp,66px))) translateY(calc(var(--a)*var(--a)*7px)) rotate(calc(var(--k)*9deg)) rotateY(calc(var(--k)*-10deg))}
+  70%{opacity:1}
+  to{opacity:0;transform:translateX(0) translateY(14px) rotate(0) rotateY(0) scale(.55)}}
+.ava{cursor:zoom-in}
+.lb.solo .lp,.lb.solo .ln,.lb.solo .dots{display:none}
+.lb.solo img{width:min(82vw,440px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--bg);box-shadow:0 0 0 1px #333,0 0 80px rgba(236,232,226,.12),0 30px 80px rgba(0,0,0,.8)}
 .lb{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,8,8,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s;touch-action:pan-y}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-width:min(92vw,560px);max-height:80vh;max-height:80dvh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.7);transform:scale(.94);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .25s;user-select:none;-webkit-user-drag:none}
@@ -178,13 +186,13 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
 
 <main>
   <div class="fan">
-    <figure style="--k:-2;--a:2" role="button" tabindex="0" aria-label="Open photo 1" data-i="0"><img src="img/m1.jpg" alt=""></figure>
-    <figure style="--k:-1;--a:1" role="button" tabindex="0" aria-label="Open photo 2" data-i="1"><img src="img/m2.jpg" alt=""></figure>
-    <figure style="--k:0;--a:0" role="button" tabindex="0" aria-label="Open photo 3" data-i="2"><img src="img/m3.jpg" alt=""></figure>
-    <figure style="--k:1;--a:1" role="button" tabindex="0" aria-label="Open photo 4" data-i="3"><img src="img/m4.jpg" alt=""></figure>
-    <figure style="--k:2;--a:2" role="button" tabindex="0" aria-label="Open photo 5" data-i="4"><img src="img/m5.jpg" alt=""></figure>
+    <figure style="--k:-2;--a:2" aria-hidden="true"><img src="img/m1.jpg" alt=""></figure>
+    <figure style="--k:-1;--a:1" aria-hidden="true"><img src="img/m2.jpg" alt=""></figure>
+    <figure style="--k:0;--a:0" aria-hidden="true"><img src="img/m3.jpg" alt=""></figure>
+    <figure style="--k:1;--a:1" aria-hidden="true"><img src="img/m4.jpg" alt=""></figure>
+    <figure style="--k:2;--a:2" aria-hidden="true"><img src="img/m5.jpg" alt=""></figure>
   </div>
-  <img class="ava" src="img/avatar.jpg" alt="Nina" width="124" height="124">
+  <img class="ava" src="img/avatar.jpg" alt="Nina" width="124" height="124" role="button" tabindex="0" aria-label="Open profile picture">
   <h1>Nina</h1>
   <p class="bio">closing the gap between who I am<br>and who I could be</p>
 
@@ -247,10 +255,10 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
   <footer>nina.instynct</footer>
 </main>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+<div class="lb solo" id="lb" role="dialog" aria-modal="true" aria-label="Profile picture">
   <button class="lx" type="button" aria-label="Close">&times;</button>
   <button class="lp" type="button" aria-label="Previous photo">&#8249;</button>
-  <img id="lbi" src="img/m1.jpg" alt="">
+  <img id="lbi" src="img/avatar.jpg" alt="Nina">
   <button class="ln" type="button" aria-label="Next photo">&#8250;</button>
   <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -363,25 +371,21 @@ sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('key
 })();
 </script>
 <script>
-/* wink: avatar briefly swaps to the closed-eye image, 0.5 s after load and then every 4 s */
+/* wink: avatar briefly swaps to the closed-eye image, 0.5 s after load and then every 3 s */
 (()=>{const W='img/avatar-wink.jpg',O='img/avatar.jpg',pre=new Image();pre.src=W;
 const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),550)};
-const go=()=>{setTimeout(wink,500);setInterval(wink,4000)};
+const go=()=>{setTimeout(wink,500);setInterval(wink,3000)};
 pre.decode?pre.decode().then(go).catch(go):pre.onload=go})();
 </script>
 <script>
-/* photo viewer for the fan at the top */
-(()=>{const lb=document.getElementById('lb'),im=document.getElementById('lbi'),dots=[...lb.querySelectorAll('.dots i')],figs=[...document.querySelectorAll('.fan figure')];
-const src=figs.map(f=>f.querySelector('img').getAttribute('src'));let cur=0,last=null;
-const show=i=>{cur=(i+src.length)%src.length;im.style.opacity=0;setTimeout(()=>{im.src=src[cur];im.style.opacity=1},120);dots.forEach((d,k)=>d.classList.toggle('on',k===cur))};
-const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');lb.querySelector('.lx').focus()};
+/* profile picture viewer + fan folds away after 6 s */
+(()=>{const lb=document.getElementById('lb'),ava=document.querySelector('.ava');let last=null;
+const open=()=>{last=document.activeElement;lb.classList.add('on');lb.querySelector('.lx').focus()};
 const close=()=>{lb.classList.remove('on');last&&last.focus()};
-figs.forEach((f,i)=>{f.addEventListener('click',()=>open(i));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
-lb.querySelector('.lx').onclick=close;lb.querySelector('.lp').onclick=()=>show(cur-1);lb.querySelector('.ln').onclick=()=>show(cur+1);
-lb.addEventListener('click',e=>{if(e.target===lb)close()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(cur+(dx<0?1:-1));sx=null},{passive:true});
+ava.addEventListener('click',open);ava.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+lb.querySelector('.lx').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+const fan=document.querySelector('.fan');setTimeout(()=>{fan.classList.add('fold');setTimeout(()=>fan.classList.add('gone'),1600)},6000);
 })();
 </script>
 </body>
