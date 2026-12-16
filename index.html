@@ -84,14 +84,14 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 .bento{width:100%;margin-top:28px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;text-align:left}
 .tile{position:relative;display:flex;flex-direction:column;border-radius:18px;padding:16px;background:linear-gradient(160deg,rgba(30,28,26,.78),rgba(14,13,12,.86));border:1px solid rgba(255,235,210,.09);color:inherit;text-decoration:none;font:inherit;text-align:left;cursor:pointer;overflow:hidden;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .3s,box-shadow .3s;opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.45s + var(--i)*.07s)}
-.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 47%,rgba(255,220,180,.05) 51%,transparent 60%) no-repeat;background-size:300% 100%;background-position:var(--sx,100%) 0;transition:background-position .5s}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 47%,rgba(240,232,210,.05) 51%,transparent 60%) no-repeat;background-size:300% 100%;background-position:var(--sx,100%) 0;transition:background-position .5s}
 .tile:hover{border-color:rgba(255,225,190,.22);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .tile:active{transform:perspective(800px) scale(.98)}
 .tile:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .tile .arr{position:absolute;top:14px;right:14px;width:18px;height:18px;stroke:var(--soft);fill:none;stroke-width:1.8;transition:transform .3s,stroke .3s}
 .tile:hover .arr{transform:translate(2px,-2px);stroke:var(--ink)}
 .kick{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.wide{grid-column:span 6;padding:20px 18px;min-height:120px;justify-content:flex-end;background:radial-gradient(120% 140% at 100% 0%,rgba(190,110,50,.20),transparent 55%),linear-gradient(160deg,rgba(32,29,26,.85),rgba(14,13,12,.9));border-color:rgba(255,200,150,.16)}
+.wide{grid-column:span 6;padding:20px 18px;min-height:120px;justify-content:flex-end;background:radial-gradient(120% 140% at 100% 0%,rgba(200,180,130,.10),transparent 55%),linear-gradient(160deg,rgba(32,29,26,.85),rgba(14,13,12,.9));border-color:rgba(240,225,190,.13)}
 .wide .kick{margin-bottom:auto}
 .wide .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:18px}
 .sub{font-size:13.5px;color:var(--soft);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -104,9 +104,9 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 .hd{font-size:11.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .half{grid-column:span 3;min-height:118px}
 .half .mid{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:auto;line-height:1.1}
-.code{align-self:flex-start;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.12em;color:var(--ink);border:1px dashed rgba(255,220,180,.4);border-radius:7px;padding:3px 8px;background:rgba(255,190,130,.06)}
+.code{align-self:flex-start;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.12em;color:var(--ink);border:1px dashed rgba(230,220,190,.35);border-radius:7px;padding:3px 8px;background:rgba(230,220,190,.05)}
 .brand{animation:up .8s cubic-bezier(.2,.7,.2,1) forwards,glow 5s ease-in-out 1.5s infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(200,120,60,0)}50%{box-shadow:0 0 34px rgba(200,120,60,.16)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(220,205,160,0)}50%{box-shadow:0 0 30px rgba(220,205,160,.10)}}
 
 footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
 
@@ -196,7 +196,7 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
     <button class="x" type="button" aria-label="Close">&times;</button>
     <span class="tag">For brands</span>
     <h2 id="shT">Media kit &amp; stats</h2>
-    <p>My media kit with all stats and audience insights is shared with brands on request. Send me an email or a DM on Instagram and I'll send it over.</p>
+    <p>Available on request. Send me an email or a DM and I'll share it with you :)</p>
     <div class="acts">
       <a class="pri" href="mailto:nina@instynct.ch?subject=Media%20kit%20request"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email nina@instynct.ch</a>
       <a class="sec2" href="https://ig.me/m/nina.instynct" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>DM on Instagram</a>
@@ -218,92 +218,110 @@ if(gl){
   const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const fs=`precision highp float;
   uniform vec2 R;uniform float T,S,D,B;uniform vec2 M;
-  float h1(float x){return fract(sin(x*127.1)*43758.5453);}
   float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
     return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
-  /* one skyline layer: x,y in screen units (y=0 bottom). returns vec2(mask, windowLight) */
-  vec4 city(vec2 p,float w,float base,float amp,float seed,float t){
-    float x=p.x/w;float id=floor(x);float lx=fract(x);
-    float r=h1(id+seed);
-    float ht=base+amp*pow(r,1.6)+amp*.25*h1(id+seed+3.);
-    /* setbacks: upper part narrower */
-    float top=ht;
-    float inset=step(ht*.78,p.y)*step(.5,h1(id+seed+9.))*.18;
-    float inside=step(.04+inset,lx)*step(lx,.96-inset)*step(p.y,top);
-    /* spire / antenna */
-    float sp=step(.72,h1(id+seed+5.))*step(abs(lx-.5),.025)*step(top,p.y)*step(p.y,top+amp*.22);
-    float m=max(inside,sp);
-    /* windows */
-    vec2 wc=vec2(lx*7.,p.y/(w*.16));vec2 wi=floor(wc),wf=fract(wc);
-    float win=step(.25,wf.x)*step(wf.x,.75)*step(.3,wf.y)*step(wf.y,.75);
-    float rr=h(wi+vec2(id*13.,seed));
-    float lit=step(.8,rr)*(.55+.45*sin(t*.08+rr*90.))*step(1.,wi.x)*step(wi.x,5.);
-    /* rare slow on/off */
-    lit*=step(.15,fract(rr*7.+t*.004));
-    /* red aircraft light on tallest tops */
-    float beacon=step(.82,r)*smoothstep(.006,.0,length(vec2((lx-.5)*w,p.y-top-amp*.22*step(.72,h1(id+seed+5.)))))*(.5+.5*step(.5,fract(t*.25+r*3.)));
-    /* futuristic LED edge strips on some towers */
-    float led=step(.6,h1(id+seed+13.))*inside*(smoothstep(.02,0.,abs(lx-.04-inset))+smoothstep(.02,0.,abs(lx-.96+inset)))*smoothstep(top,top-amp*.6,p.y);
-    float cap=step(.55,h1(id+seed+17.))*inside*smoothstep(.006,0.,abs(p.y-top+.004));
-    return vec4(m,inside*win*lit,beacon,led*.5+cap);
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+  float seg(float x,vec2 a,vec2 b){return mix(a.y,b.y,clamp((x-a.x)/(b.x-a.x),0.,1.));}
+  /* Matterhorn ridge line (screen units, y up) */
+  float horn(float x){
+    float y;
+    if(x<-.62)y=seg(x,vec2(-1.4,.30),vec2(-.62,.36));
+    else if(x<-.30)y=seg(x,vec2(-.62,.36),vec2(-.30,.50));
+    else if(x<-.12)y=seg(x,vec2(-.30,.50),vec2(-.12,.57));
+    else if(x<-.02)y=seg(x,vec2(-.12,.57),vec2(-.02,.70));
+    else if(x<.035)y=seg(x,vec2(-.02,.70),vec2(.035,.80));
+    else if(x<.075)y=seg(x,vec2(.035,.80),vec2(.075,.805));
+    else if(x<.095)y=seg(x,vec2(.075,.805),vec2(.095,.775));
+    else if(x<.17)y=seg(x,vec2(.095,.775),vec2(.17,.62));
+    else if(x<.26)y=seg(x,vec2(.17,.62),vec2(.26,.585));
+    else if(x<.34)y=seg(x,vec2(.26,.585),vec2(.34,.50));
+    else if(x<.62)y=seg(x,vec2(.34,.50),vec2(.62,.36));
+    else y=seg(x,vec2(.62,.36),vec2(1.4,.30));
+    return y+(fbm(vec2(x*28.,1.))-.5)*.012;
+  }
+  float range(float x,float base,float amp,float sd){return base+amp*fbm(vec2(x*2.3+sd,sd));}
+  vec3 scene(vec2 p,float t,float refl){
+    /* sky: grey with faint warm-yellow glow behind the peak */
+    vec3 sky=mix(vec3(.085,.083,.078),vec3(.035,.035,.036),smoothstep(.3,1.,p.y));
+    sky+=vec3(.12,.10,.06)*exp(-length((p-vec2(.04,.62))*vec2(1.,1.6))*2.6)*.55;
+    float cl=fbm(vec2(p.x*1.3+t*.003,p.y*2.6)+4.);
+    sky+=vec3(.07,.068,.062)*pow(cl,2.2)*smoothstep(.4,1.,p.y);
+    /* stars */
+    vec2 sg=floor(p*vec2(160.,160.));float st=step(.996,h(sg))*smoothstep(.55,.9,p.y);
+    sky+=vec3(.6,.58,.52)*st*(.4+.6*sin(t*.5+h(sg+3.)*40.))*.35;
+    vec3 col=sky;
+    /* far ranges */
+    float r2=range(p.x,.33,.20,7.)+.05*abs(p.x);
+    float a2=step(p.y,r2);
+    vec3 fr=mix(vec3(.085,.085,.083),vec3(.17,.165,.152),smoothstep(.45,.7,fbm(vec2(p.x*40.+p.y*18.,p.y*10.))));
+    col=mix(col,mix(fr,vec3(.10,.098,.092),.45),a2);
+    /* the Matterhorn */
+    float hy=horn(p.x);
+    float in_=step(p.y,hy);
+    float side=smoothstep(.06,.0,p.x-.05+ (hy-p.y)*.15);     /* left (lit) face vs right (shade) */
+    float gv=fbm(vec2(p.x*70.+p.y*(p.x<.05?-30.:30.),p.y*8.));
+    float snow=smoothstep(.40,.68,gv*.8+fbm(p*vec2(9.,14.))*.35-(p.y-.55)*.35-(1.-side)*.06);
+    vec3 rock=mix(vec3(.05,.05,.05),vec3(.12,.115,.105),side);
+    vec3 snowc=mix(vec3(.16,.16,.158),vec3(.36,.34,.30),side);
+    vec3 mcol=mix(rock,snowc,snow);
+    /* warm rim on the very top */
+    mcol+=vec3(.20,.16,.09)*smoothstep(.018,0.,hy-p.y)*smoothstep(.6,.8,p.y)*.6;
+    /* atmospheric haze at the base */
+    mcol=mix(mcol,vec3(.11,.105,.095),smoothstep(.62,.40,p.y)*.55);
+    col=mix(col,mcol,in_);
+    /* near snowy hills */
+    float r1=range(p.x,.29,.08,31.);
+    float a1=step(p.y,r1);
+    vec3 hill=mix(vec3(.13,.128,.12),vec3(.20,.195,.18),fbm(p*vec2(10.,20.)+2.));
+    hill*=.85+.15*smoothstep(r1-.05,r1,p.y);
+    /* dark pine silhouettes along the shore */
+    float tr=smoothstep(.312,.296,p.y-.012*fbm(vec2(p.x*25.,3.)))*step(.29,p.y);
+    col=mix(col,hill,a1);
+    col=mix(col,vec3(.045,.045,.044),tr*.85);
+    return col;
   }
   void main(){
     vec2 fc=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D;
     vec2 res=R/D;
-    vec2 p=vec2((fc.x-res.x*.5)/res.y,1.-fc.y/res.y);   /* y=0 bottom, 1 top */
+    float ar=res.x/res.y;
+    float zoom=ar<1.?1.25:1.;                              /* phones: mountain a bit bigger */
+    vec2 p=vec2((fc.x-res.x*.5)/res.y/zoom,1.-fc.y/res.y);
+    p.y=(p.y-.5)/zoom+.5+ (ar<1.?.04:0.);
     float t=T;
-    /* night sky */
-    vec3 col=mix(vec3(.05,.048,.047),vec3(.012),smoothstep(.0,.9,p.y));
-    float cl=fbm(vec2(p.x*1.4+t*.004,p.y*3.)+3.);
-    col+=vec3(.11,.075,.05)*pow(cl,2.5)*smoothstep(.25,.9,p.y);
-    /* searchlights sweeping slowly through the clouds */
-    for(int i=0;i<2;i++){
-      float fi=float(i);
-      vec2 o=vec2(fi<.5?-.55:.6,.08);
-      float ang=(fi<.5?.35:-.3)+sin(t*.05+fi*2.)*.28;
-      vec2 dir=vec2(sin(ang),cos(ang));
-      vec2 q=p-o;float along=dot(q,dir);float across=abs(q.x*dir.y-q.y*dir.x);
-      float beam=smoothstep(.02+along*.08,0.,across)*step(0.,along)*exp(-along*1.1);
-      col+=vec3(.85,.62,.4)*beam*.09*(.6+.8*cl);
+    float lake=.29;
+    vec3 col;
+    if(p.y>=lake){col=scene(p,t,0.);}
+    else{
+      /* lake reflection with slow ripples, partly frozen edges */
+      float d=lake-p.y;
+      vec2 q=vec2(p.x+sin(p.y*260.+t*.6)*.0025*(1.+d*8.)+ (fbm(vec2(p.x*6.,p.y*60.-t*.05))-.5)*.006, lake+d);
+      col=scene(q,t,1.)*.55;
+      col=mix(col,vec3(.05,.05,.052),smoothstep(0.,.18,d)*.5);
+      /* ice / snow shore in front */
+      float shore=.08+.05*fbm(vec2(p.x*3.,7.));
+      float ice=smoothstep(shore+.01,shore-.01,p.y);
+      col=mix(col,mix(vec3(.15,.148,.14),vec3(.22,.215,.2),fbm(p*vec2(8.,24.))),ice);
+      /* glints */
+      col+=vec3(.5,.45,.35)*step(.993,h(floor(vec2(p.x*300.,p.y*900.+t*.2))))*(1.-ice)*.25*smoothstep(.0,.05,d);
     }
-    /* city layers, far to near (no blue) */
-    float drift=t*.0025;
-    /* city glow behind skyline */
-    col+=vec3(.22,.12,.05)*exp(-max(p.y-.2,0.)*4.)*.45;
-    vec4 L3=city(vec2(p.x+drift*.5+7.,p.y-.12),.045,.12,.33,11.,t);
-    col=mix(col,vec3(.03),L3.x*.9);
-    col+=vec3(1.,.82,.6)*L3.y*.12+vec3(.9)*L3.w*.08;
-    float fg1=fbm(vec2(p.x*2.+t*.006,p.y*4.-t*.002));
-    col=mix(col,vec3(.16,.09,.04),smoothstep(.6,.05,p.y)*(.25+.35*fg1));     /* orange fog */
-    vec4 L2=city(vec2(p.x+drift+3.,p.y-.06),.07,.08,.30,23.,t);
-    col=mix(col,vec3(.018),L2.x);
-    col+=vec3(1.,.84,.64)*L2.y*.2+vec3(.95)*L2.w*.14;
-    float fg2=fbm(vec2(p.x*3.-t*.008,p.y*5.)+5.);
-    col=mix(col,vec3(.14,.08,.035),smoothstep(.35,.0,p.y)*(.2+.3*fg2));
-    vec4 L1=city(vec2(p.x+drift*1.8,p.y),.11,.03,.26,37.,t);
-    col=mix(col,vec3(.006),L1.x);
-    col+=vec3(1.,.86,.66)*L1.y*.26+vec3(1.)*L1.w*.22;
-    float fg3=fbm(vec2(p.x*1.6+t*.01,p.y*3.2)+9.);
-    col=mix(col,vec3(.22,.12,.05),smoothstep(.5,0.,p.y)*(.12+.42*fg3*fg3));
-    float fg4=fbm(vec2(p.x*.9-t*.005,p.y*2.)+21.);
-    col+=vec3(.10,.055,.025)*smoothstep(.75,.2,p.y)*pow(fg4,2.)*.9;
-    /* rain */
-    vec2 rp=vec2(fc.x*.9+fc.y*.18,fc.y*.06-t*9.);
-    float rain=step(.985,h(floor(vec2(rp.x*.5,rp.y))))*smoothstep(.0,.4,fract(rp.y));
-    col+=vec3(.7)*rain*.05;
-    /* road glow + R7 tail lights, slow */
-    float road=exp(-p.y*28.);
-    col+=vec3(.20,.10,.04)*road*.35;
-    /* reflection shimmer near ground */
-    col+=vec3(.9,.6,.3)*road*fbm(vec2(fc.x*.05,t*.2))*.03;
-    /* soft pointer light (warm, subtle) */
+    /* drifting mist (warm grey, subtle) */
+    float m1=fbm(vec2(p.x*1.8+t*.008,p.y*5.));
+    col=mix(col,vec3(.15,.14,.12),smoothstep(.55,.25,abs(p.y-.36)*2.+.2)*pow(m1,1.5)*.5);
+    /* falling snow, slow */
+    for(int i=0;i<2;i++){
+      float fi=float(i);float sc=70.+fi*45.;
+      vec2 sp=fc/res.y*sc+vec2(sin(t*.2+fi)*1.5,-t*(.9+fi*.5));
+      vec2 id=floor(sp),f=fract(sp)-.5;
+      float r=h(id+fi*17.);
+      f+=vec2(r-.5,fract(r*13.)-.5)*.6;
+      col+=vec3(.75,.72,.66)*step(.86,r)*smoothstep(.07,.0,length(f))*(.10+fi*.06);
+    }
+    /* soft warm light under the finger */
     float pm=length(fc-M)/res.y;
-    col+=vec3(1.,.9,.8)*exp(-pm*pm*40.)*(.03+B*.06);
-    /* grain-ish dither + vignette */
+    col+=vec3(1.,.93,.8)*exp(-pm*pm*40.)*(.025+B*.05);
     col+=(h(fc+fract(t))-.5)*.012;
-    vec2 v=fc/res-.5;col*=1.-dot(v,v)*1.1;
+    vec2 v=fc/res-.5;col*=1.-dot(v,v)*1.0;
     gl_FragColor=vec4(col,1.);}
 `;
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
