@@ -105,10 +105,10 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 .tile:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .kick{position:relative;z-index:1;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
 .wide{grid-column:span 6;padding:18px 16px 20px;background:radial-gradient(90% 120% at 50% 0%,rgba(220,205,160,.08),transparent 60%),linear-gradient(160deg,rgba(32,31,29,.86),rgba(15,15,14,.9));border-color:rgba(240,225,190,.13)}
-.col{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:330px;margin:14px auto 16px}
+.col{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:290px;margin:14px auto 16px}
 .col img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;filter:brightness(.85) saturate(.75);border:1px solid rgba(255,255,255,.06);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
-.col img:nth-child(1){transform:rotate(-3deg) translateY(4px)}.col img:nth-child(2){transform:rotate(-1deg)}
-.col img:nth-child(3){transform:rotate(1deg)}.col img:nth-child(4){transform:rotate(3deg) translateY(4px)}
+.col img:nth-child(1){transform:rotate(-3deg) translateY(5px)}.col img:nth-child(2){transform:none}
+.col img:nth-child(3){transform:rotate(3deg) translateY(5px)}
 .wide:hover .col img{filter:brightness(.95) saturate(.85)}
 .wide .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .sub{font-size:13.5px;color:var(--soft);margin-top:6px}
@@ -191,7 +191,7 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
   <div class="bento">
     <button class="tile brand wide" style="--i:0" type="button" id="forBrands" aria-haspopup="dialog" data-umami-event="Socials: For brands">
       <span class="kick">Work with me</span>
-      <span class="col" aria-hidden="true"><img src="img/c1.jpg" alt=""><img src="img/c2.jpg" alt=""><img src="img/c3.jpg" alt=""><img src="img/c4.jpg" alt=""></span>
+      <span class="col" aria-hidden="true"><img src="img/c1.jpg" alt=""><img src="img/c2.jpg" alt=""><img src="img/c3.jpg?v=2" alt=""></span>
       <span class="big">For brands</span>
       <span class="sub">Media kit &amp; stats on request</span>
     </button>
