@@ -84,6 +84,17 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 @keyframes pulse{0%,100%{box-shadow:0 0 12px rgba(236,232,226,.12),inset 0 0 6px rgba(236,232,226,.05)}50%{box-shadow:0 0 24px rgba(236,232,226,.3),inset 0 0 10px rgba(236,232,226,.1)}}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.06em;color:var(--ink);border:1px dashed #555;border-radius:6px;padding:1px 6px}
 
+.fan figure{cursor:zoom-in;pointer-events:auto}
+.fan figure:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,8,8,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s;touch-action:pan-y}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:min(92vw,560px);max-height:80vh;max-height:80dvh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.7);transform:scale(.94);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .25s;user-select:none;-webkit-user-drag:none}
+.lb.on img{transform:none}
+.lb button{position:absolute;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(26,26,26,.8);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb .lx{top:calc(14px + env(safe-area-inset-top));right:14px}
+.lb .lp{left:12px;top:50%;margin-top:-22px}.lb .ln{right:12px;top:50%;margin-top:-22px}
+.lb .dots{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:7px}
+.lb .dots i{width:6px;height:6px;border-radius:50%;background:#555;transition:background .3s}.lb .dots i.on{background:var(--ink)}
 /* bento tiles: everything centered and mirrored */
 .bento{width:100%;margin-top:28px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:18px;padding:16px 10px;background:linear-gradient(160deg,rgba(30,29,28,.80),rgba(15,15,14,.88));border:1px solid rgba(240,230,210,.09);color:inherit;text-decoration:none;font:inherit;cursor:pointer;overflow:hidden;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
@@ -113,6 +124,11 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 .ph::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 50%,rgba(10,10,10,.25),rgba(10,10,10,.7));pointer-events:none;z-index:0}
 .ph:hover .bg{filter:brightness(.55) saturate(.7);transform:scale(1.04)}
 .half .mid{position:relative;z-index:1;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:12px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.ph .bg.blur{filter:blur(14px) brightness(.35) saturate(.5);transform:scale(1.2)}
+.ph .bg.full{object-fit:contain;filter:brightness(.7) saturate(.7)}
+.ph:hover .bg.full{filter:brightness(.68) saturate(.75);transform:none}
+.half .mid{display:inline-flex;align-items:center;gap:7px}
+.wk{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;flex:none}
 .pill{position:relative;z-index:1;margin-top:12px;font-size:12px;letter-spacing:.02em;color:var(--ink);border:1px solid rgba(240,230,210,.28);border-radius:8px;padding:4px 9px;background:rgba(15,15,14,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;border-style:dashed}
 .brand{animation:up .8s cubic-bezier(.2,.7,.2,1) forwards,glow 5s ease-in-out 1.5s infinite}
@@ -152,12 +168,12 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
 <div class="grain" aria-hidden="true"></div>
 
 <main>
-  <div class="fan" aria-hidden="true">
-    <figure style="--k:-2;--a:2"><img src="img/m1.jpg" alt=""></figure>
-    <figure style="--k:-1;--a:1"><img src="img/m2.jpg" alt=""></figure>
-    <figure style="--k:0;--a:0"><img src="img/m3.jpg" alt=""></figure>
-    <figure style="--k:1;--a:1"><img src="img/m4.jpg" alt=""></figure>
-    <figure style="--k:2;--a:2"><img src="img/m5.jpg" alt=""></figure>
+  <div class="fan">
+    <figure style="--k:-2;--a:2" role="button" tabindex="0" aria-label="Open photo 1" data-i="0"><img src="img/m1.jpg" alt=""></figure>
+    <figure style="--k:-1;--a:1" role="button" tabindex="0" aria-label="Open photo 2" data-i="1"><img src="img/m2.jpg" alt=""></figure>
+    <figure style="--k:0;--a:0" role="button" tabindex="0" aria-label="Open photo 3" data-i="2"><img src="img/m3.jpg" alt=""></figure>
+    <figure style="--k:1;--a:1" role="button" tabindex="0" aria-label="Open photo 4" data-i="3"><img src="img/m4.jpg" alt=""></figure>
+    <figure style="--k:2;--a:2" role="button" tabindex="0" aria-label="Open photo 5" data-i="4"><img src="img/m5.jpg" alt=""></figure>
   </div>
   <img class="ava" src="img/avatar.jpg" alt="Nina" width="124" height="124">
   <h1>Nina</h1>
@@ -191,7 +207,7 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
     </a>
 
     <a class="tile half ph" style="--i:4" href="https://collabs.shop/x8bsat" target="_blank" rel="noopener">
-      <img class="bg" src="img/boot.jpg" alt="" aria-hidden="true">
+      <img class="bg blur" src="img/boot.jpg" alt="" aria-hidden="true"><img class="bg full" src="img/boot.jpg" alt="" aria-hidden="true">
       <span class="kick">Allgoal · 10% off</span>
       <span class="mid">Bike Boots</span>
       <span class="pill code">NINAR7</span>
@@ -199,7 +215,7 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
     <a class="tile half ph" style="--i:5" href="mailto:nina@instynct.ch">
       <img class="bg" src="img/contact.jpg" alt="" aria-hidden="true">
       <span class="kick">Contact</span>
-      <span class="mid">Pull up ;)</span>
+      <span class="mid">Pull up <svg class="wk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 10.2h2.2"/><circle cx="15.2" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M7.8 14.6c1.2 1.9 2.6 2.7 4.2 2.7s3-.8 4.2-2.7"/></svg></span>
       <span class="pill">nina@instynct.ch</span>
     </a>
   </div>
@@ -207,6 +223,13 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
   <footer>nina.instynct</footer>
 </main>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="lx" type="button" aria-label="Close">&times;</button>
+  <button class="lp" type="button" aria-label="Previous photo">&#8249;</button>
+  <img id="lbi" src="img/m1.jpg" alt="">
+  <button class="ln" type="button" aria-label="Next photo">&#8250;</button>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="box">
     <button class="x" type="button" aria-label="Close">&times;</button>
@@ -321,6 +344,21 @@ sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('key
 const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),550)};
 const go=()=>{setTimeout(wink,500);setInterval(wink,4000)};
 pre.decode?pre.decode().then(go).catch(go):pre.onload=go})();
+</script>
+<script>
+/* photo viewer for the fan at the top */
+(()=>{const lb=document.getElementById('lb'),im=document.getElementById('lbi'),dots=[...lb.querySelectorAll('.dots i')],figs=[...document.querySelectorAll('.fan figure')];
+const src=figs.map(f=>f.querySelector('img').getAttribute('src'));let cur=0,last=null;
+const show=i=>{cur=(i+src.length)%src.length;im.style.opacity=0;setTimeout(()=>{im.src=src[cur];im.style.opacity=1},120);dots.forEach((d,k)=>d.classList.toggle('on',k===cur))};
+const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');lb.querySelector('.lx').focus()};
+const close=()=>{lb.classList.remove('on');last&&last.focus()};
+figs.forEach((f,i)=>{f.addEventListener('click',()=>open(i));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
+lb.querySelector('.lx').onclick=close;lb.querySelector('.lp').onclick=()=>show(cur-1);lb.querySelector('.ln').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(cur+(dx<0?1:-1));sx=null},{passive:true});
+})();
 </script>
 </body>
 </html>
