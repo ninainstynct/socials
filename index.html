@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#0b0b0b">
 <title>Nina</title>
 <meta name="description" content="closing the gap between who I am and who I could be">
 <meta property="og:title" content="Nina">
@@ -15,64 +15,77 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#121212;--panel:#1b1b1b;--line:#2b2b2b;--ink:#ece8e2;--soft:#9b968f;--dim:#5f5b56}
+:root{color-scheme:dark;--bg:#0b0b0b;--line:#2a2a2a;--ink:#ece8e2;--soft:#9b968f;--dim:#5f5b56}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg)}
 body{color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,-apple-system,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:clip;-webkit-font-smoothing:antialiased}
 
-/* background: glowing squares + drifting fog */
-#sq{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.fog{position:fixed;left:0;width:300%;z-index:0;pointer-events:none;background-repeat:repeat-x;background-size:auto 100%}
-.fog.a{top:8%;height:60%;background-image:url(img/fog1.webp);opacity:.16;animation:drift 90s linear infinite}
-.fog.b{top:40%;height:55%;background-image:url(img/fog2.webp);opacity:.12;animation:drift 140s linear infinite reverse}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
-.vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 20%,transparent 40%,rgba(0,0,0,.55))}
+/* background: smoke made of glowing squares (WebGL) + grain */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.grain{position:fixed;inset:-50%;z-index:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1.2s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
 
-main{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+main{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
 
-/* hero: avatar between two floating photos */
-.hero{position:relative;width:100%;height:210px;perspective:900px;display:grid;place-items:center}
-.ph{position:absolute;top:18px;width:104px;height:146px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.06);opacity:0;animation:in 1s cubic-bezier(.2,.7,.2,1) .15s forwards}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.85) saturate(.8);animation:kb 14s ease-in-out infinite alternate}
-.ph.l{left:calc(50% - 168px);--r:24deg;--t:-4deg}
-.ph.r{right:calc(50% - 168px);--r:-24deg;--t:4deg;animation-delay:.3s}
-.ph.r img{animation-delay:-7s}
-.ph{transform:rotateY(var(--r)) rotateZ(var(--t)) translateY(var(--fy,0))}
-@keyframes in{from{opacity:0;transform:rotateY(var(--r)) rotateZ(var(--t)) translateY(30px)}to{opacity:1;transform:rotateY(var(--r)) rotateZ(var(--t)) translateY(0)}}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14)}}
-.ava{position:relative;z-index:2;width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--line),0 0 60px rgba(236,232,226,.08),0 20px 50px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-6px)}}
+/* hero: fan of 5 photos, avatar in front */
+.fan{position:relative;width:100%;height:186px;perspective:1000px}
+@media(max-width:420px){.fan figure{--sp:50px}}
+.fan figure{position:absolute;left:50%;top:6px;width:94px;height:126px;margin-left:-47px;border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.07);box-shadow:0 20px 40px rgba(0,0,0,.7);
+  transform:translateX(calc(var(--k)*var(--sp,66px))) translateY(calc(var(--a)*var(--a)*7px + var(--fy,0px))) rotate(calc(var(--k)*9deg)) rotateY(calc(var(--k)*-10deg));
+  transform-origin:50% 120%;opacity:0;animation:deal .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.1s + var(--a)*.1s);z-index:calc(5 - var(--a))}
+.fan figure img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82) saturate(.75) contrast(1.05);animation:kb 16s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-3s)}
+@keyframes deal{from{opacity:0;translate:0 40px;scale:.8}to{opacity:1;translate:0 0;scale:1}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.15)}}
+.ava{position:relative;z-index:6;width:124px;height:124px;margin-top:-74px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 1px #333,0 0 50px rgba(236,232,226,.1),0 20px 50px rgba(0,0,0,.8);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
 
 h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:14px}
-.bio{margin-top:12px;font-size:17px;font-weight:300;line-height:1.5;color:#cfcac3}
+.bio{margin-top:10px;font-size:17px;font-weight:300;line-height:1.5;color:#cfcac3}
 
-.links{width:100%;margin-top:30px;display:flex;flex-direction:column;gap:12px}
-.link{position:relative;display:flex;align-items:center;gap:15px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(32,32,32,.92),rgba(23,23,23,.92));border:1px solid var(--line);color:inherit;text-decoration:none;text-align:left;overflow:hidden;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .3s,box-shadow .3s;opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--i)*.08s)}
+.sec{width:100%;margin-top:28px;text-align:left}
+.sec h3{font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 4px 10px;display:flex;align-items:center;gap:10px}
+.sec h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.list{display:flex;flex-direction:column;gap:10px}
+
+.link{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;border-radius:16px;background:linear-gradient(160deg,rgba(30,30,30,.82),rgba(18,18,18,.86));border:1px solid var(--line);color:inherit;text-decoration:none;text-align:left;overflow:hidden;font:inherit;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .3s,box-shadow .3s;opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.45s + var(--i)*.07s)}
 @keyframes up{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
-.link::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.09) 47%,rgba(190,210,255,.07) 51%,transparent 60%) no-repeat;background-size:300% 100%;background-position:var(--sx,100%) 0;transition:background-position .4s}
-.link:hover{border-color:#444;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.link::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.08) 47%,rgba(190,210,255,.06) 51%,transparent 60%) no-repeat;background-size:300% 100%;background-position:var(--sx,100%) 0;transition:background-position .5s}
+.link:hover{border-color:#454545;box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .link:active{transform:perspective(800px) scale(.985)}
-.ico{flex:none;position:relative;width:40px;height:40px;border-radius:10px;background:#262626;border:1px solid #333;display:grid;place-items:center;box-shadow:0 0 0 rgba(236,232,226,0);transition:box-shadow .4s,background .4s,border-color .4s}
-.link:hover .ico,.link:focus-visible .ico{background:#2e2e2e;border-color:#555;box-shadow:0 0 18px rgba(236,232,226,.22),inset 0 0 10px rgba(236,232,226,.08)}
-.ico svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ico{flex:none;width:42px;height:42px;border-radius:11px;background:#222;border:1px solid #363636;display:grid;place-items:center;transition:box-shadow .4s,border-color .4s}
+.link:hover .ico{border-color:#5a5a5a;box-shadow:0 0 18px rgba(236,232,226,.22),inset 0 0 10px rgba(236,232,226,.08)}
+.ico svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ico svg.f{fill:var(--ink);stroke:none}
 .t{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.t b{font-size:16px;font-weight:700;letter-spacing:-.01em}
-.t span{font-size:14px;color:var(--soft)}
+.t b{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.t span{font-size:13.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .arr{flex:none;width:16px;height:16px;stroke:var(--dim);fill:none;stroke-width:2;transition:transform .3s,stroke .3s}
 .link:hover .arr{transform:translateX(3px);stroke:var(--ink)}
-.link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-footer{margin-top:38px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+/* socials: big platform + topic, handle small, follower pill */
+.soc .t b{display:flex;align-items:center;gap:8px}
+.plat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border:1px solid #3a3a3a;border-radius:6px;padding:2px 6px;line-height:1.3}
+.cnt{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}
+.cnt b{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.cnt small{font-size:11px;color:var(--dim);letter-spacing:.04em}
+.soc .ico{width:46px;height:46px}
+.link.ig .ico{background:radial-gradient(circle at 30% 110%,#3a2a22,#241b2b 55%,#1d1d2a)}
+.link.tt .ico{background:linear-gradient(135deg,#1b2526,#221a1e)}
+.link.tt .ico svg{filter:drop-shadow(-1.2px -1px 0 rgba(120,230,235,.55)) drop-shadow(1.2px 1px 0 rgba(255,80,120,.5))}
 
-/* brands card + sheet */
-.link.brand{border-color:#3a3a3a;background:linear-gradient(160deg,rgba(40,40,40,.95),rgba(24,24,24,.95));cursor:pointer;width:100%;font:inherit}
-.link.brand .ico{box-shadow:0 0 16px rgba(236,232,226,.16),inset 0 0 8px rgba(236,232,226,.06);border-color:#4a4a4a;animation:pulse 3.6s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 24px rgba(236,232,226,.3),inset 0 0 10px rgba(236,232,226,.1)}}
-.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
+.link.brand{border-color:#3a3a3a}
+.link.brand .ico{border-color:#4a4a4a;animation:pulse 3.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 12px rgba(236,232,226,.12),inset 0 0 6px rgba(236,232,226,.05)}50%{box-shadow:0 0 24px rgba(236,232,226,.3),inset 0 0 10px rgba(236,232,226,.1)}}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.06em;color:var(--ink);border:1px dashed #555;border-radius:6px;padding:1px 6px}
+
+footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+
+/* brands sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
 .sheet.on{opacity:1;pointer-events:auto}
-.sheet .box{position:relative;width:100%;max-width:440px;margin:0 12px calc(12px + env(safe-area-inset-bottom));padding:26px 22px 20px;border-radius:22px;background:linear-gradient(160deg,#202020,#161616);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.7);text-align:center;transform:translateY(40px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.sheet .box{position:relative;width:100%;max-width:440px;margin:0 12px calc(12px + env(safe-area-inset-bottom));padding:26px 22px 20px;border-radius:22px;background:linear-gradient(160deg,#1e1e1e,#121212);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.8);text-align:center;transform:translateY(40px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .sheet.on .box{transform:none}
 @media(min-width:600px){.sheet{align-items:center}.sheet .box{margin:0 12px}}
 .box .tag{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
@@ -81,63 +94,78 @@ footer{margin-top:38px;font-size:13px;color:var(--dim);letter-spacing:.02em}
 .box .acts{display:grid;gap:10px;margin-top:20px}
 .box .acts a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:14px;text-decoration:none;font-weight:700;font-size:15.5px;transition:transform .2s}
 .box .acts a:hover{transform:translateY(-2px)}
-.box .acts a.pri{background:var(--ink);color:var(--bg)}
-.box .acts a.sec{background:#262626;color:var(--ink);border:1px solid #3a3a3a}
+.box .acts a.pri{background:var(--ink);color:#111}
+.box .acts a.sec2{background:#232323;color:var(--ink);border:1px solid #3a3a3a}
 .box .acts svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.box .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#1c1c1c;color:var(--soft);font-size:20px;line-height:1;cursor:pointer}
-.box .x:hover{color:var(--ink)}
-@media(max-width:400px){.ph{width:96px;height:134px}.ph.l{left:calc(50% - 158px)}.ph.r{right:calc(50% - 158px)}}
+.box .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#1a1a1a;color:var(--soft);font-size:20px;line-height:1;cursor:pointer}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ph,.link{opacity:1}}
+@media(max-width:370px){.fan figure{width:82px;height:110px;margin-left:-41px;transform:translateX(calc(var(--k)*56px)) translateY(calc(var(--a)*var(--a)*7px)) rotate(calc(var(--k)*9deg)) rotateY(calc(var(--k)*-10deg))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fan figure,.link{opacity:1}}
 </style>
 </head>
 <body>
-<canvas id="sq" aria-hidden="true"></canvas>
-<div class="fog a" aria-hidden="true"></div>
-<div class="fog b" aria-hidden="true"></div>
-<div class="vig" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
 <main>
-  <div class="hero">
-    <div class="ph l" aria-hidden="true"><img src="img/bike.jpg" alt=""></div>
-    <div class="ph r" aria-hidden="true"><img src="img/gloves.jpg" alt=""></div>
-    <img class="ava" src="img/avatar.jpg" alt="Nina" width="150" height="150">
+  <div class="fan" aria-hidden="true">
+    <figure style="--k:-2;--a:2"><img src="img/m1.jpg" alt=""></figure>
+    <figure style="--k:-1;--a:1"><img src="img/m2.jpg" alt=""></figure>
+    <figure style="--k:0;--a:0"><img src="img/m3.jpg" alt=""></figure>
+    <figure style="--k:1;--a:1"><img src="img/m4.jpg" alt=""></figure>
+    <figure style="--k:2;--a:2"><img src="img/m5.jpg" alt=""></figure>
   </div>
+  <img class="ava" src="img/avatar.jpg" alt="Nina" width="124" height="124">
   <h1>Nina</h1>
   <p class="bio">closing the gap between who I am<br>and who I could be</p>
 
-  <div class="links">
-    <a class="link" style="--i:0" href="mailto:nina@instynct.ch">
-      <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-      <span class="t"><b>Contact</b><span>nina@instynct.ch</span></span>
-      <svg class="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-    </a>
-    <button class="link brand" style="--i:1" type="button" id="forBrands" aria-haspopup="dialog">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-6M22 19H2"/></svg></span>
-      <span class="t"><b>For brands</b><span>Media kit &amp; stats on request</span></span>
-      <svg class="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-    </button>
-    <a class="link" style="--i:2" href="https://collabs.shop/x8bsat" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg></span>
-      <span class="t"><b>Bike Boots | Allgoal</b><span>Code NINAR7 | 10% off</span></span>
-      <svg class="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-    </a>
-    <a class="link" style="--i:3" href="https://www.instagram.com/nina.instynct" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg></span>
-      <span class="t"><b>nina.instynct</b><span>Instagram | 28k+</span></span>
-      <svg class="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-    </a>
-    <a class="link" style="--i:4" href="https://www.tiktok.com/@nina.instynct" target="_blank" rel="noopener">
-      <span class="ico"><svg class="f" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5Z"/></svg></span>
-      <span class="t"><b>nina.instynct</b><span>Bike &amp; Gym | 8k+</span></span>
-      <svg class="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-    </a>
-    <a class="link" style="--i:5" href="https://www.tiktok.com/@nina.muaythai" target="_blank" rel="noopener">
-      <span class="ico"><svg class="f" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5Z"/></svg></span>
-      <span class="t"><b>nina.muaythai</b><span>Muay Thai | 30k+</span></span>
-      <svg class="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-    </a>
-  </div>
+  <section class="sec">
+    <h3>Follow</h3>
+    <div class="list soc">
+      <a class="link ig" style="--i:0" href="https://www.instagram.com/nina.instynct" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="#ece8e2" stroke="none"/></svg></span>
+        <span class="t"><b>Instagram <span class="plat">Main</span></b><span>@nina.instynct · training, bike &amp; uni</span></span>
+        <span class="cnt"><b>28k+</b><small>followers</small></span>
+      </a>
+      <a class="link tt" style="--i:1" href="https://www.tiktok.com/@nina.muaythai" target="_blank" rel="noopener">
+        <span class="ico"><svg class="f" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5Z"/></svg></span>
+        <span class="t"><b>Muay Thai <span class="plat">TikTok</span></b><span>@nina.muaythai</span></span>
+        <span class="cnt"><b>30k+</b><small>followers</small></span>
+      </a>
+      <a class="link tt" style="--i:2" href="https://www.tiktok.com/@nina.instynct" target="_blank" rel="noopener">
+        <span class="ico"><svg class="f" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5Z"/></svg></span>
+        <span class="t"><b>Bike &amp; Gym <span class="plat">TikTok</span></b><span>@nina.instynct</span></span>
+        <span class="cnt"><b>8k+</b><small>followers</small></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h3>Discount</h3>
+    <div class="list">
+      <a class="link" style="--i:3" href="https://collabs.shop/x8bsat" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg></span>
+        <span class="t"><b>Bike Boots | Allgoal</b><span><span class="code">NINAR7</span> &nbsp;10% off</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h3>Work with me</h3>
+    <div class="list">
+      <button class="link brand" style="--i:4" type="button" id="forBrands" aria-haspopup="dialog">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-6M22 19H2"/></svg></span>
+        <span class="t"><b>For brands</b><span>Media kit &amp; stats on request</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <a class="link" style="--i:5" href="mailto:nina@instynct.ch">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="t"><b>Contact</b><span>nina@instynct.ch</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
 
   <footer>nina.instynct</footer>
 </main>
@@ -150,65 +178,103 @@ footer{margin-top:38px;font-size:13px;color:var(--dim);letter-spacing:.02em}
     <p>My media kit with all stats and audience insights is shared with brands on request. Send me an email or a DM on Instagram and I'll send it over.</p>
     <div class="acts">
       <a class="pri" href="mailto:nina@instynct.ch?subject=Media%20kit%20request"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email nina@instynct.ch</a>
-      <a class="sec" href="https://ig.me/m/nina.instynct" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>DM on Instagram</a>
+      <a class="sec2" href="https://ig.me/m/nina.instynct" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>DM on Instagram</a>
     </div>
   </div>
 </div>
 
 <script>
 (()=>{
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* glowing squares grid */
-  const c=document.getElementById('sq'),x=c.getContext('2d');
-  let W,H,S=34,cols,rows,cells=[],px=-1e3,py=-1e3,dpr=Math.min(devicePixelRatio||1,2);
-  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/S)+1;rows=Math.ceil(H/S)+1;cells=[]}
-  function spawn(){cells.push({i:Math.random()*cols|0,j:Math.random()*rows|0,t:0,d:2200+Math.random()*2600,m:.14+Math.random()*.2})}
-  let last=performance.now(),acc=0;
-  function draw(now){
-    const dt=now-last;last=now;acc+=dt;
-    if(acc>260&&cells.length<22){acc=0;spawn()}
-    x.clearRect(0,0,W,H);
-    x.strokeStyle='rgba(236,232,226,.028)';x.lineWidth=1;x.beginPath();
-    for(let i=0;i<=cols;i++){x.moveTo(i*S+.5,0);x.lineTo(i*S+.5,H)}
-    for(let j=0;j<=rows;j++){x.moveTo(0,j*S+.5);x.lineTo(W,j*S+.5)}
-    x.stroke();
-    cells=cells.filter(q=>(q.t+=dt)<q.d);
-    for(const q of cells){
-      const k=Math.sin(Math.PI*q.t/q.d),a=q.m*k;
-      x.shadowColor='rgba(236,232,226,'+(a*2.2)+')';x.shadowBlur=18;
-      x.fillStyle='rgba(236,232,226,'+a+')';x.fillRect(q.i*S+3,q.j*S+3,S-5,S-5);
-    }
-    /* soft light following the finger/pointer */
-    if(px>-500){const gi=Math.floor(px/S),gj=Math.floor(py/S);
-      for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const v=(a||b)?.04:.09;x.shadowColor='rgba(236,232,226,'+v*2+')';x.shadowBlur=16;x.fillStyle='rgba(236,232,226,'+v+')';x.fillRect((gi+a)*S+3,(gj+b)*S+3,S-5,S-5)}}
-    x.shadowBlur=0;
-    if(!still)requestAnimationFrame(draw);
-  }
-  size();addEventListener('resize',size);
-  for(let n=0;n<10;n++){spawn();cells[n].t=Math.random()*cells[n].d}
-  requestAnimationFrame(draw);
-  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
-  addEventListener('pointerleave',()=>{px=py=-1e3});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* tilt + glare on cards (pointer devices) */
-  if(!still&&matchMedia('(hover:hover)').matches){
-    document.querySelectorAll('.link').forEach(el=>{
-      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;
-        el.style.setProperty('--ry',(u-.5)*8+'deg');el.style.setProperty('--rx',(.5-v)*8+'deg');el.style.setProperty('--sx',(100-u*100)+'%')});
-      el.addEventListener('pointerleave',()=>{el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');el.style.setProperty('--sx','100%')});
-    });
-  }else if(!still){
-    /* touch: one glare sweep per card as it appears */
-    document.querySelectorAll('.link').forEach((el,i)=>setTimeout(()=>{el.style.setProperty('--sx','0%')},900+i*120));
+/* ---------- background: dark smoke rendered as a grid of glowing squares ---------- */
+const cv=document.getElementById('bg');
+const gl=cv.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false});
+let px=-1e4,py=-1e4,tx=-1e4,ty=-1e4,burst=0;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+addEventListener('pointerdown',e=>{tx=px=e.clientX;ty=py=e.clientY;burst=1},{passive:true});
+if(gl){
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision highp float;
+  uniform vec2 R;uniform float T,S,D,B;uniform vec2 M;
+  float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*n(p);p=r*p*2.02;a*=.5;}return v;}
+  float smoke(vec2 p,float t){
+    vec2 q=vec2(fbm(p+vec2(0.,t*.05)),fbm(p+vec2(5.2,1.3)-t*.04));
+    vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*.03),fbm(p+3.*q+vec2(8.3,2.8)-t*.035));
+    return fbm(p+3.5*r);}
+  void main(){
+    vec2 fc=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D;      /* css px, top-left origin */
+    vec2 res=R/D;float sc=1./max(res.x,res.y)*2.6;
+    /* soft smoke underneath */
+    float s=smoke(fc*sc,T);
+    vec3 col=vec3(.043)+vec3(.95,.93,.9)*pow(s,3.)*.16;
+    /* square grid sampling the same smoke */
+    vec2 cell=floor(fc/S),f=fract(fc/S);
+    float cs=smoke((cell+.5)*S*sc,T);
+    float rnd=h(cell);
+    float flick=.6+.4*sin(T*(.6+rnd*1.4)+rnd*40.);
+    float on=smoothstep(.56,.78,cs)*flick;
+    float m=step(.09,f.x)*step(f.x,.91)*step(.09,f.y)*step(f.y,.91);
+    float edge=m*(1.-step(.16,f.x)*step(f.x,.84)*step(.16,f.y)*step(f.y,.84));
+    /* pointer light */
+    float dm=length((cell+.5)*S-M)/S;
+    float pl=exp(-dm*dm*.35)*(.55+B*.8);
+    float lit=clamp(on+pl,0.,1.2);
+    col+=vec3(.93,.91,.87)*(m*lit*.075+edge*lit*.11);
+    /* faint grid lines */
+    float gx=1.-step(.03,f.x)*step(f.y,.97)*step(.03,f.y);
+    col+=vec3(.9)*gx*.012;
+    /* slow light sweep */
+    float sw=exp(-pow((fc.x/res.x-fc.y/res.y*.4)-mod(T*.03,2.)+.5,2.)*18.);
+    col+=vec3(.9,.92,1.)*sw*.018*(.5+s);
+    /* vignette */
+    vec2 uv=fc/res-.5;col*=1.-dot(uv,uv)*1.1;
+    gl_FragColor=vec4(col,1.);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+    gl.useProgram(pr);
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const U=k=>gl.getUniformLocation(pr,k),uR=U('R'),uT=U('T'),uS=U('S'),uD=U('D'),uM=U('M'),uB=U('B');
+    let dpr=1;
+    const size=()=>{dpr=Math.min(devicePixelRatio||1,1.5);cv.width=innerWidth*dpr|0;cv.height=innerHeight*dpr|0;gl.viewport(0,0,cv.width,cv.height)};
+    size();addEventListener('resize',size);
+    const t0=performance.now()-20000;let last=performance.now();
+    const frame=now=>{
+      const dt=Math.min(.05,(now-last)/1000);last=now;
+      px+=(tx-px)*Math.min(1,dt*6);py+=(ty-py)*Math.min(1,dt*6);burst=Math.max(0,burst-dt*1.5);
+      gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(now-t0)/1000);gl.uniform1f(uS,innerWidth<600?26:32);
+      gl.uniform1f(uD,dpr);gl.uniform2f(uM,px,py);gl.uniform1f(uB,burst);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      if(!still&&!document.hidden)requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!still){last=performance.now();requestAnimationFrame(frame)}});
   }
+}
 
-  /* photos drift slightly while scrolling */
-  if(!still){const ph=document.querySelectorAll('.ph');addEventListener('scroll',()=>{const y=scrollY;ph.forEach((p,i)=>p.style.setProperty('--fy',(i?-1:1)*y*.06+'px'))},{passive:true})}
-  /* brands sheet */
-  const sh=document.getElementById('sheet'),ob=document.getElementById('forBrands');
-  const open=()=>{sh.classList.add('on');sh.querySelector('.x').focus()},close=()=>{sh.classList.remove('on');ob.focus()};
-  ob.addEventListener('click',open);sh.querySelector('.x').addEventListener('click',close);
-  sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))close()});
+/* ---------- tilt + glare on cards ---------- */
+const links=document.querySelectorAll('.link');
+if(!still&&matchMedia('(hover:hover)').matches){
+  links.forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;
+      el.style.setProperty('--ry',(u-.5)*7+'deg');el.style.setProperty('--rx',(.5-v)*7+'deg');el.style.setProperty('--sx',(100-u*100)+'%')});
+    el.addEventListener('pointerleave',()=>{el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');el.style.setProperty('--sx','100%')});
+  });
+}else if(!still){links.forEach((el,i)=>setTimeout(()=>el.style.setProperty('--sx','0%'),1000+i*110))}
+
+/* ---------- photos drift a little on scroll ---------- */
+if(!still){const f=document.querySelectorAll('.fan figure');addEventListener('scroll',()=>{const y=scrollY;f.forEach(p=>p.style.setProperty('--fy',-y*.05*(1+ +p.style.getPropertyValue('--a'))+'px'))},{passive:true})}
+
+/* ---------- brands sheet ---------- */
+const sh=document.getElementById('sheet'),ob=document.getElementById('forBrands');
+const open=()=>{sh.classList.add('on');sh.querySelector('.x').focus()},close=()=>{sh.classList.remove('on');ob.focus()};
+ob.addEventListener('click',open);sh.querySelector('.x').addEventListener('click',close);
+sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))close()});
 })();
 </script>
 </body>
