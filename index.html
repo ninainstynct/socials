@@ -315,5 +315,12 @@ ob.addEventListener('click',open);sh.querySelector('.x').addEventListener('click
 sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))close()});
 })();
 </script>
+<script>
+/* wink: avatar briefly swaps to the closed-eye image, 0.5 s after load and then every 4 s */
+(()=>{const W='img/avatar-wink.jpg',O='img/avatar.jpg',pre=new Image();pre.src=W;
+const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),550)};
+const go=()=>{setTimeout(wink,500);setInterval(wink,4000)};
+pre.decode?pre.decode().then(go).catch(go):pre.onload=go})();
+</script>
 </body>
 </html>
