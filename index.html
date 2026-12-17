@@ -176,6 +176,8 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 .pill{position:relative;z-index:1;margin-top:12px;font-size:12px;letter-spacing:.02em;color:var(--ink);border:1px solid rgba(240,230,210,.28);border-radius:8px;padding:4px 9px;background:rgba(15,15,14,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;border-style:dashed}
 .brand{animation:up .8s cubic-bezier(.2,.7,.2,1) forwards,glow 9s ease-in-out 1.5s infinite}
+.brand::after{animation:sheen 8s ease-in-out 1.2s infinite}
+@keyframes sheen{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
 @keyframes glow{0%,100%{box-shadow:0 0 0 rgba(220,205,160,0)}50%{box-shadow:0 0 30px rgba(220,205,160,.10)}}
 
 footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
@@ -203,6 +205,7 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
 
 @media(max-width:370px){.fan figure{width:82px;height:110px;margin-left:-41px;transform:translateX(calc(var(--k)*56px)) translateY(calc(var(--a)*var(--a)*7px)) rotate(calc(var(--k)*9deg)) rotateY(calc(var(--k)*-10deg))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fan figure,.tile{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fan.fold figure{animation:fold 1s cubic-bezier(.6,0,.4,1) forwards!important}.fan{transition:height .9s cubic-bezier(.6,0,.3,1) .55s!important}.brand::after{animation:sheen 8s ease-in-out 1.2s infinite!important}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="220868e6-6687-4940-bc98-69cd70214d92" data-domains="socials.instynct.ch"></script>
 </head>
