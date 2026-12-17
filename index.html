@@ -523,6 +523,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&gs.classList.contains('on'))
 const bs=document.getElementById('bsheet'),bo=document.getElementById('bootsOpen');
 const bOpen=()=>{bs.classList.add('on');bs.querySelector('.box').scrollTop=0;bs.querySelector('.x').focus()},bClose=()=>{bs.classList.remove('on');bo.focus()};
 bo.addEventListener('click',bOpen);
+if(/^#boots/i.test(location.hash)||/[?&]boots\b/i.test(location.search))setTimeout(()=>{bOpen();try{umami.track('Socials: Boots direct link')}catch(e){}},400);
 bs.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;bs.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));bs.querySelectorAll('.bgrp').forEach(g=>g.classList.toggle('hide',f!=='all'&&g.dataset.g!==f));bs.querySelector('.mine').style.display=(f==='all'||f==='white')?'':'none'}));bs.querySelector('.x').addEventListener('click',bClose);bs.addEventListener('click',e=>{if(e.target===bs)bClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&bs.classList.contains('on'))bClose()});
 /* ---------- brands sheet ---------- */
