@@ -516,7 +516,7 @@ setTimeout(lightUp,3800);setInterval(lightUp,12000);
 /* ---------- gear sheet: tap the bike photo or the button ---------- */
 const gs=document.getElementById('gsheet'),gb=document.getElementById('gearOpen'),shot=document.querySelector('.gear .shot');
 const gOpen=()=>{gs.classList.add('on');gs.querySelector('.box').scrollTop=0;gs.querySelector('.x').focus()},gClose=()=>{gs.classList.remove('on');gb.focus()};
-gb.addEventListener('click',gOpen);shot.addEventListener('click',e=>{if(!e.target.closest('a'))gOpen()});
+gb.addEventListener('click',gOpen);if(/^#gear/i.test(location.hash)||/[?&]gear\b/i.test(location.search))setTimeout(()=>{gOpen();try{umami.track('Socials: Gear direct link')}catch(e){}},400);shot.addEventListener('click',e=>{if(!e.target.closest('a'))gOpen()});
 gs.querySelector('.x').addEventListener('click',gClose);gs.addEventListener('click',e=>{if(e.target===gs)gClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&gs.classList.contains('on'))gClose()});
 /* ---------- boots sheet ---------- */
