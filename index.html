@@ -151,6 +151,7 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 .gl{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:16px}
 .gl a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 8px 11px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid #2c2c2b;color:inherit;text-decoration:none;transition:border-color .3s,background .3s}
 .gl a.full{grid-column:span 2}
+.gl a.solo{grid-column:span 2;justify-self:center;width:calc(50% - 4px)}
 .gl .pi{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:9px;margin-bottom:8px;background:#e4e4e4}
 .gl a.full .pi{aspect-ratio:4/5}
 .vz{width:100%;margin-top:18px}
@@ -188,6 +189,8 @@ footer{margin-top:36px;font-size:13px;color:var(--dim);letter-spacing:.02em}
 .gear .shot{cursor:pointer}
 button.more{background:none;border:0;font-family:inherit;cursor:pointer;margin-left:auto;margin-right:auto}
 .gbox .gl:first-of-type{margin-top:6px}
+.bcode{margin:2px 0 14px;font-size:13px;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.bcode .pill{margin-top:0}
+.half .tap{position:relative;z-index:1;margin-top:10px;white-space:nowrap;font-size:9px;letter-spacing:.08em;padding:4px 9px;gap:5px}
 button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4px}
 .tap{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 12px;border-radius:99px;border:1px solid rgba(240,230,210,.16);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .tap::before{content:"";width:6px;height:6px;border-radius:50%;background:#f3ece0;opacity:.8;animation:tapdot 2.2s ease-in-out infinite}
@@ -269,12 +272,13 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
       <span class="topic">Muay Thai</span>
     </a>
 
-    <a class="tile half ph" style="--i:4" data-umami-event="Socials: Allgoal Bike Boots" href="https://collabs.shop/x8bsat" target="_blank" rel="noopener">
+    <button class="tile half ph" style="--i:4" type="button" id="bootsOpen" aria-haspopup="dialog" data-umami-event="Socials: Boots open">
       <img class="bg boot" src="img/boot.jpg?v=3" alt="" aria-hidden="true">
       <span class="kick">Allgoal · 10% off</span>
       <span class="mid">Bike Boots</span>
       <span class="pill code">NINAR7</span>
-    </a>
+      <span class="tap">Tap for more info</span>
+    </button>
     <a class="tile half ph" style="--i:5" data-umami-event="Socials: Contact mail" href="mailto:nina@instynct.ch">
       <img class="bg" src="img/contact.jpg" alt="" aria-hidden="true">
       <span class="kick">Contact</span>
@@ -299,6 +303,24 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
   <button class="ln" type="button" aria-label="Next photo">&#8250;</button>
   <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
 </div>
+<div class="sheet" id="bsheet" role="dialog" aria-modal="true" aria-labelledby="bsT">
+  <div class="box gbox">
+    <button class="x" type="button" aria-label="Close">&times;</button>
+    <span class="tag">Allgoal</span>
+    <h2 id="bsT">Bike boots</h2>
+    <p class="bcode">Use code <span class="pill code">NINAR7</span> for 10% off</p>
+      <div class="gl">
+        <a href="https://collabs.shop/x8bsat" target="_blank" rel="noopener" data-umami-event="Socials: Boots Mine"><img class="pi" src="img/g-boots.jpg?v=6" alt="" loading="lazy"><span class="t">My pair</span><b>Allgoal</b><span class="h">The ones I wear</span><span class="go">Tap to shop</span></a>
+        <a href="https://collabs.shop/mukaix" target="_blank" rel="noopener" data-umami-event="Socials: Boots Black"><img class="pi" src="img/b-black.jpg" alt="" loading="lazy"><span class="t">Black</span><b>Riding Boots</b><span class="h">allgoal.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://collabs.shop/jsuply" target="_blank" rel="noopener" data-umami-event="Socials: Boots White Black TR"><img class="pi" src="img/b-wb.jpg" alt="" loading="lazy"><span class="t">White / Black</span><b>Riding Boots TR</b><span class="h">allgoal.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://collabs.shop/9vgn30" target="_blank" rel="noopener" data-umami-event="Socials: Boots Red"><img class="pi" src="img/b-red.jpg" alt="" loading="lazy"><span class="t">Red / White</span><b>Riding Boots</b><span class="h">allgoal.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://collabs.shop/aiqzku" target="_blank" rel="noopener" data-umami-event="Socials: Boots Blue"><img class="pi" src="img/b-blue.jpg" alt="" loading="lazy"><span class="t">Blue / White</span><b>Riding Boots</b><span class="h">allgoal.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://collabs.shop/qztxcb" target="_blank" rel="noopener" data-umami-event="Socials: Boots Orange"><img class="pi" src="img/b-orange.jpg" alt="" loading="lazy"><span class="t">Orange / White</span><b>Riding Boots</b><span class="h">allgoal.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://collabs.shop/cb2l8z" target="_blank" rel="noopener" data-umami-event="Socials: Boots Pink TR"><img class="pi" src="img/b-pinkone.jpg" alt="" loading="lazy"><span class="t">Pink / White</span><b>Riding Boots TR</b><span class="h">allgoal.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://collabs.shop/zxt9sn" target="_blank" rel="noopener" data-umami-event="Socials: Boots Rose"><img class="pi" src="img/b-pink.jpg" alt="" loading="lazy"><span class="t">Rose / White</span><b>Supertech</b><span class="h">allgoal.com</span><span class="go">Tap to shop</span></a>
+      </div>
+  </div>
+</div>
 <div class="sheet" id="gsheet" role="dialog" aria-modal="true" aria-labelledby="gsT">
   <div class="box gbox">
     <button class="x" type="button" aria-label="Close">&times;</button>
@@ -313,6 +335,7 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
         <a href="https://collabs.shop/x8bsat" target="_blank" rel="noopener" data-umami-event="Socials: Gear Boots"><img class="pi" src="img/g-boots.jpg?v=6" alt="" loading="lazy"><span class="t">Boots</span><b>Allgoal</b><span class="h">Code NINAR7 · 10% off</span><span class="go">Tap to shop</span></a>
         <a href="https://eu.alpinestars.com/products/stella-sp-8-v3-gloves-black-white" target="_blank" rel="noopener" data-umami-event="Socials: Gear Gloves"><img class="pi" src="img/g-gloves.jpg?v=3" alt="" loading="lazy"><span class="t">Gloves</span><b>Alpinestars SP-8 V3</b><span class="h">alpinestars.com</span><span class="go">Tap to shop</span></a>
         <a href="https://eu.alpinestars.com/products/access-thigh-bag-1" target="_blank" rel="noopener" data-umami-event="Socials: Gear Thigh bag"><img class="pi" src="img/g-bag.jpg?v=5" alt="" loading="lazy"><span class="t">Thigh bag</span><b>Alpinestars Access</b><span class="h">alpinestars.com</span><span class="go">Tap to shop</span></a>
+        <a class="solo" href="https://gopro.com/de/ch/shop/cameras/hero12-black/CHDHX-121-master.html" target="_blank" rel="noopener" data-umami-event="Socials: Gear GoPro"><img class="pi" src="img/g-gopro.jpg" alt="" loading="lazy"><span class="t">Camera</span><b>GoPro HERO12 Black</b><span class="h">gopro.com</span><span class="go">Tap to shop</span></a>
       </div>
       <div class="gl duo">
         <div class="vc">
@@ -442,6 +465,11 @@ const gOpen=()=>{gs.classList.add('on');gs.querySelector('.box').scrollTop=0;gs.
 gb.addEventListener('click',gOpen);shot.addEventListener('click',e=>{if(!e.target.closest('a'))gOpen()});
 gs.querySelector('.x').addEventListener('click',gClose);gs.addEventListener('click',e=>{if(e.target===gs)gClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&gs.classList.contains('on'))gClose()});
+/* ---------- boots sheet ---------- */
+const bs=document.getElementById('bsheet'),bo=document.getElementById('bootsOpen');
+const bOpen=()=>{bs.classList.add('on');bs.querySelector('.box').scrollTop=0;bs.querySelector('.x').focus()},bClose=()=>{bs.classList.remove('on');bo.focus()};
+bo.addEventListener('click',bOpen);bs.querySelector('.x').addEventListener('click',bClose);bs.addEventListener('click',e=>{if(e.target===bs)bClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&bs.classList.contains('on'))bClose()});
 /* ---------- brands sheet ---------- */
 const sh=document.getElementById('sheet'),ob=document.getElementById('forBrands');
 const open=()=>{sh.classList.add('on');sh.querySelector('.x').focus()},close=()=>{sh.classList.remove('on');ob.focus()};
