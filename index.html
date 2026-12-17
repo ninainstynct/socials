@@ -255,6 +255,7 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
 .bl .go{font-size:8.5px;padding:3px 9px;margin:0;top:0;gap:4px}.mine .go{margin:8px 0 0;top:0}
 .gl.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gl.g3 a,.gl.g3 .vc{padding:5px 5px 9px;border-radius:10px}.gl.g3 .vf a{padding:0}.gl.g3 .pi{margin-bottom:6px;border-radius:7px}.gl.g3 .t{font-size:7.5px;letter-spacing:.08em}.gl.g3 b{font-size:11.5px;line-height:1.15}.gl.g3 .h{font-size:9px}.gl.g3 .go{font-size:7px;padding:3px 7px;gap:4px;letter-spacing:.08em;top:4px;margin-bottom:4px;white-space:nowrap}.gl.g3 .go::before{width:4px;height:4px}.gl.g3 .aff{top:8px;left:8px;font-size:5.5px;padding:1.5px 4px}.gl.g3 .vcol{font-size:8.5px;white-space:normal}
 .box .affnote{font-size:10.5px;line-height:1.6;color:var(--dim)}
+.ava{transition:width 1s cubic-bezier(.3,.7,.2,1) .5s,height 1s cubic-bezier(.3,.7,.2,1) .5s}.fan.fold~.ava{width:164px;height:164px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="220868e6-6687-4940-bc98-69cd70214d92" data-domains="socials.instynct.ch"></script>
 </head>
@@ -281,7 +282,7 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
     <button class="tile brand wide" style="--i:0" type="button" id="forBrands" aria-haspopup="dialog" data-umami-event="Socials: For brands">
       <span class="kick">Work with me</span>
       <span class="col" aria-hidden="true"><img src="img/c1.jpg" alt=""><img src="img/c2.jpg" alt=""><img src="img/c3.jpg?v=2" alt=""></span>
-      <span class="big">For brands</span>
+      <span class="big">For Brands</span>
       <span class="sub">Media kit &amp; stats on request</span>
       <span class="tap">Tap for more info</span>
     </button>
@@ -392,7 +393,7 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="box">
     <button class="x" type="button" aria-label="Close">&times;</button>
-    <span class="tag">For brands</span>
+    <span class="tag">For Brands</span>
     <h2 id="shT">Media kit &amp; stats</h2>
     <p>Available on request. Click below to send me an email or a DM<br>and I'll share it with you :)</p>
     <div class="fm">
@@ -530,7 +531,7 @@ const close=()=>{lb.classList.remove('on');last&&last.focus()};
 ava.addEventListener('click',open);ava.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 lb.querySelector('.lx').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
-const fan=document.querySelector('.fan');setTimeout(()=>{fan.classList.add('fold');setTimeout(()=>fan.classList.add('gone'),1250)},2800);
+const fan=document.querySelector('.fan');setTimeout(()=>{fan.classList.add('fold');setTimeout(()=>fan.classList.add('gone'),1250)},2400);
 })();
 </script>
 </body>
