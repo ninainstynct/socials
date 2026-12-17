@@ -84,13 +84,13 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 @keyframes pulse{0%,100%{box-shadow:0 0 12px rgba(236,232,226,.12),inset 0 0 6px rgba(236,232,226,.05)}50%{box-shadow:0 0 24px rgba(236,232,226,.3),inset 0 0 10px rgba(236,232,226,.1)}}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.06em;color:var(--ink);border:1px dashed #555;border-radius:6px;padding:1px 6px}
 
-.fan{transition:height .9s cubic-bezier(.6,0,.3,1) .55s}
+.fan{transition:height .8s cubic-bezier(.6,0,.3,1) .7s}
 .fan.fold{height:80px}
-.fan.fold figure{animation:fold 1s cubic-bezier(.6,0,.4,1) forwards;animation-delay:calc((2 - var(--a))*.08s)}
+.fan.fold figure{animation:fold 1.15s cubic-bezier(.55,0,.35,1) both;animation-delay:0s}
 .fan.gone figure{display:none}
-@keyframes fold{from{opacity:1;transform:translateX(calc(var(--k)*var(--sp,66px))) translateY(calc(var(--a)*var(--a)*7px)) rotate(calc(var(--k)*9deg)) rotateY(calc(var(--k)*-10deg))}
-  70%{opacity:1}
-  to{opacity:0;transform:translateX(0) translateY(14px) rotate(0) rotateY(0) scale(.55)}}
+@keyframes fold{0%{opacity:1;transform:translateX(calc(var(--k)*var(--sp,66px))) translateY(calc(var(--a)*var(--a)*7px)) rotate(calc(var(--k)*9deg)) rotateY(calc(var(--k)*-10deg))}
+  58%{opacity:1;transform:translateX(0) translateY(0) rotate(0) rotateY(0)}
+  100%{opacity:0;transform:translateX(0) translateY(10px) rotate(0) rotateY(0) scale(.86)}}
 .ava{cursor:zoom-in}
 .lb.solo .lp,.lb.solo .ln,.lb.solo .dots{display:none}
 .lb.solo img{width:min(82vw,440px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--bg);box-shadow:0 0 0 1px #333,0 0 80px rgba(236,232,226,.12),0 30px 80px rgba(0,0,0,.8)}
@@ -217,7 +217,7 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
 
 @media(max-width:370px){.fan figure{width:82px;height:110px;margin-left:-41px;transform:translateX(calc(var(--k)*56px)) translateY(calc(var(--a)*var(--a)*7px)) rotate(calc(var(--k)*9deg)) rotateY(calc(var(--k)*-10deg))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fan figure,.tile{opacity:1}}
-@media (prefers-reduced-motion:reduce){.fan.fold figure{animation:fold 1s cubic-bezier(.6,0,.4,1) forwards!important}.fan{transition:height .9s cubic-bezier(.6,0,.3,1) .55s!important}.brand::after{animation:sheen 8s ease-in-out 1.2s infinite!important}}
+@media (prefers-reduced-motion:reduce){.fan.fold figure{animation:fold 1.15s cubic-bezier(.55,0,.35,1) both!important}.fan{transition:height .8s cubic-bezier(.6,0,.3,1) .7s!important}.brand::after{animation:sheen 8s ease-in-out 1.2s infinite!important}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="220868e6-6687-4940-bc98-69cd70214d92" data-domains="socials.instynct.ch"></script>
 </head>
@@ -462,7 +462,7 @@ const close=()=>{lb.classList.remove('on');last&&last.focus()};
 ava.addEventListener('click',open);ava.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 lb.querySelector('.lx').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
-const fan=document.querySelector('.fan');setTimeout(()=>{fan.classList.add('fold');setTimeout(()=>fan.classList.add('gone'),1600)},3000);
+const fan=document.querySelector('.fan');setTimeout(()=>{fan.classList.add('fold');setTimeout(()=>fan.classList.add('gone'),1250)},2800);
 })();
 </script>
 </body>
