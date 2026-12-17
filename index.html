@@ -157,7 +157,7 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 .more{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 2px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .more svg{width:18px;height:18px;fill:none;stroke:#f3ece0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(5px);opacity:1}}
-.duo{margin-top:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.duo{margin-top:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .vc{display:flex;flex-direction:column;align-items:center;padding:8px 8px 11px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid #2c2c2b;transition:border-color .3s,background .3s}
 .vc:hover{border-color:rgba(240,230,210,.25);background:rgba(255,255,255,.06)}
 .vc .vf{position:relative;display:block;background:radial-gradient(ellipse 75% 70% at 50% 45%,#3e3d3b,#141415);overflow:hidden}
@@ -165,7 +165,7 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top
 .gl .vf a:hover,.gl .vf a:focus-visible{transform:translateX(calc(var(--k)*30%)) translateY(-10%) rotate(calc(var(--k)*9deg));z-index:9}
 .vf img{display:block;width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
 .vf span{display:block;padding:0 0 4px;font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:#1d1d1d;text-align:center}
-.gl .vl{padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:inherit;text-decoration:none;text-align:center}
+.gl .vl{flex:1;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:inherit;text-decoration:none;text-align:center}
 .vb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 8px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid #2c2c2b;color:inherit;text-decoration:none;transition:border-color .3s,background .3s}
 .vb:hover{border-color:rgba(240,230,210,.25);background:rgba(255,255,255,.06)}
 .vb .t{font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
@@ -194,6 +194,8 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
 @keyframes tapdot{50%{opacity:.25;transform:scale(.7)}}
 .tile{transition:transform .25s ease-out,border-color .9s ease,box-shadow .9s ease}
 .tile.lit{border-color:rgba(240,230,210,.34)!important;box-shadow:0 0 28px rgba(220,205,160,.17),inset 0 0 22px rgba(240,230,210,.05)!important}
+.gl .go{display:inline-flex;align-items:center;gap:5px;margin-top:auto;position:relative;top:7px;margin-bottom:7px;padding:4px 10px;border-radius:99px;border:1px solid rgba(240,230,210,.16);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.gl .go::before{content:"";width:5px;height:5px;border-radius:50%;background:#f3ece0;opacity:.8;animation:tapdot 2.2s ease-in-out infinite}
 /* brands sheet */
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
 .sheet.on{opacity:1;pointer-events:auto}
@@ -303,14 +305,14 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
     <span class="tag">Bike gear</span>
     <h2 id="gsT">Every piece</h2>
       <div class="gl">
-        <a href="https://www.agv.com/ch/de/pista-gp-rr-mono-matt-carbon---motorrad-integral-helm-e2206-dot-2118356018007.html" target="_blank" rel="noopener" data-umami-event="Socials: Gear Helmet"><img class="pi" src="img/g-helmet.jpg?v=3" alt="" loading="lazy"><span class="t">Helmet</span><b>AGV Pista GP RR</b><span class="h">Mono Matt Carbon</span><span class="h">agv.com</span></a>
-        <a href="https://bydistinct.com/products/neo-tribal-premium-helmet-decla-dark-luxury-alpha-motorcycle-white" target="_blank" rel="noopener" data-umami-event="Socials: Gear Helmet design"><img class="pi" src="img/g-design.jpg?v=4" alt="" loading="lazy"><span class="t">Helmet design</span><b>Distinct Designs</b><span class="h">Neo Tribal Alpha</span><span class="h">bydistinct.com</span></a>
-        <a href="https://lamotovita.com/products/vixen-catsuit-quick-dry" target="_blank" rel="noopener" data-umami-event="Socials: Gear Catsuit"><img class="pi" src="img/g-catsuit.jpg?v=6" alt="" loading="lazy"><span class="t">Catsuit</span><b>La Moto Vita Vixen</b><span class="h">lamotovita.com</span></a>
-        <a href="https://www.louis-moto.ch/de/vanucci-art-xix-damen-kombijacke-207297" target="_blank" rel="noopener" data-umami-event="Socials: Gear Jacket"><img class="pi" src="img/g-jacket.jpg?v=6" alt="" loading="lazy"><span class="t">Jacket</span><b>Vanucci Art XIX</b><span class="h">louis-moto.ch</span></a>
-        <a href="https://www.louis-moto.ch/de/vanucci-art-xix-damen-kombihose-206183" target="_blank" rel="noopener" data-umami-event="Socials: Gear Pants"><img class="pi" src="img/g-pants.jpg?v=5" alt="" loading="lazy"><span class="t">Pants</span><b>Vanucci Art XIX</b><span class="h">louis-moto.ch</span></a>
-        <a href="https://collabs.shop/x8bsat" target="_blank" rel="noopener" data-umami-event="Socials: Gear Boots"><img class="pi" src="img/g-boots.jpg?v=6" alt="" loading="lazy"><span class="t">Boots</span><b>Allgoal</b><span class="h">Code NINAR7 · 10% off</span></a>
-        <a href="https://eu.alpinestars.com/products/stella-sp-8-v3-gloves-black-white" target="_blank" rel="noopener" data-umami-event="Socials: Gear Gloves"><img class="pi" src="img/g-gloves.jpg?v=3" alt="" loading="lazy"><span class="t">Gloves</span><b>Alpinestars SP-8 V3</b><span class="h">alpinestars.com</span></a>
-        <a href="https://eu.alpinestars.com/products/access-thigh-bag-1" target="_blank" rel="noopener" data-umami-event="Socials: Gear Thigh bag"><img class="pi" src="img/g-bag.jpg?v=5" alt="" loading="lazy"><span class="t">Thigh bag</span><b>Alpinestars Access</b><span class="h">alpinestars.com</span></a>
+        <a href="https://www.agv.com/ch/de/pista-gp-rr-mono-matt-carbon---motorrad-integral-helm-e2206-dot-2118356018007.html" target="_blank" rel="noopener" data-umami-event="Socials: Gear Helmet"><img class="pi" src="img/g-helmet.jpg?v=3" alt="" loading="lazy"><span class="t">Helmet</span><b>AGV Pista GP RR</b><span class="h">Mono Matt Carbon</span><span class="h">agv.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://bydistinct.com/products/neo-tribal-premium-helmet-decla-dark-luxury-alpha-motorcycle-white" target="_blank" rel="noopener" data-umami-event="Socials: Gear Helmet design"><img class="pi" src="img/g-design.jpg?v=4" alt="" loading="lazy"><span class="t">Helmet design</span><b>Distinct Designs</b><span class="h">Neo Tribal Alpha</span><span class="h">bydistinct.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://lamotovita.com/products/vixen-catsuit-quick-dry" target="_blank" rel="noopener" data-umami-event="Socials: Gear Catsuit"><img class="pi" src="img/g-catsuit.jpg?v=6" alt="" loading="lazy"><span class="t">Catsuit</span><b>La Moto Vita Vixen</b><span class="h">lamotovita.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://www.louis-moto.ch/de/vanucci-art-xix-damen-kombijacke-207297" target="_blank" rel="noopener" data-umami-event="Socials: Gear Jacket"><img class="pi" src="img/g-jacket.jpg?v=6" alt="" loading="lazy"><span class="t">Jacket</span><b>Vanucci Art XIX</b><span class="h">louis-moto.ch</span><span class="go">Tap to shop</span></a>
+        <a href="https://www.louis-moto.ch/de/vanucci-art-xix-damen-kombihose-206183" target="_blank" rel="noopener" data-umami-event="Socials: Gear Pants"><img class="pi" src="img/g-pants.jpg?v=5" alt="" loading="lazy"><span class="t">Pants</span><b>Vanucci Art XIX</b><span class="h">louis-moto.ch</span><span class="go">Tap to shop</span></a>
+        <a href="https://collabs.shop/x8bsat" target="_blank" rel="noopener" data-umami-event="Socials: Gear Boots"><img class="pi" src="img/g-boots.jpg?v=6" alt="" loading="lazy"><span class="t">Boots</span><b>Allgoal</b><span class="h">Code NINAR7 · 10% off</span><span class="go">Tap to shop</span></a>
+        <a href="https://eu.alpinestars.com/products/stella-sp-8-v3-gloves-black-white" target="_blank" rel="noopener" data-umami-event="Socials: Gear Gloves"><img class="pi" src="img/g-gloves.jpg?v=3" alt="" loading="lazy"><span class="t">Gloves</span><b>Alpinestars SP-8 V3</b><span class="h">alpinestars.com</span><span class="go">Tap to shop</span></a>
+        <a href="https://eu.alpinestars.com/products/access-thigh-bag-1" target="_blank" rel="noopener" data-umami-event="Socials: Gear Thigh bag"><img class="pi" src="img/g-bag.jpg?v=5" alt="" loading="lazy"><span class="t">Thigh bag</span><b>Alpinestars Access</b><span class="h">alpinestars.com</span><span class="go">Tap to shop</span></a>
       </div>
       <div class="gl duo">
         <div class="vc">
@@ -321,9 +323,9 @@ button.tap{background:none;font-family:inherit;cursor:pointer;margin:12px auto 4
             <a style="--k:1" href="https://www.fc-moto.com/de-ch/p/agv-race-3-visier-AG-Visor-AGV-Race-3.v" target="_blank" rel="noopener" data-umami-event="Socials: Gear Visor Silver"><img src="img/v-silver.jpg" alt="AGV Pista visor silver" loading="lazy"><span>Silver</span></a>
             <a style="--k:2" href="https://www.fc-moto.com/de-ch/p/agv-race-3-pista-gp-rr-visier-iridium-regenbogen-AG-18500072-70L-N" target="_blank" rel="noopener" data-umami-event="Socials: Gear Visor Violet"><img src="img/v-violet.jpg?v=2" alt="AGV Pista visor violet" loading="lazy"><span>Violet</span></a>
           </div>
-          <a class="vl" href="https://www.fc-moto.com/de-ch/p/agv-race-3-visier-AG-Visor-AGV-Race-3.v" target="_blank" rel="noopener" data-umami-event="Socials: Gear Visors all"><span class="t">Helmet visors</span><b>AGV Race 3</b><span class="h">5 colors</span><span class="h">fc-moto.com</span></a>
+          <a class="vl" href="https://www.fc-moto.com/de-ch/p/agv-race-3-visier-AG-Visor-AGV-Race-3.v" target="_blank" rel="noopener" data-umami-event="Socials: Gear Visors all"><span class="t">Helmet visors</span><b>AGV Race 3</b><span class="h">5 colors</span><span class="h">fc-moto.com</span><span class="go">Tap to shop</span></a>
         </div>
-        <a href="https://www.roadsitalia.com/de/1638-yamaha-r7-2021-2025" target="_blank" rel="noopener" data-umami-event="Socials: Gear Exhaust"><img class="pi" src="img/g-exhaust.jpg?v=1" alt="" loading="lazy"><span class="t">Exhaust</span><b>Roadsitalia</b><span class="h">Yamaha R7 · Euro 5</span><span class="h">roadsitalia.com</span></a>
+        <a href="https://www.roadsitalia.com/de/1638-yamaha-r7-2021-2025" target="_blank" rel="noopener" data-umami-event="Socials: Gear Exhaust"><img class="pi" src="img/g-exhaust.jpg?v=1" alt="" loading="lazy"><span class="t">Exhaust</span><b>Roadsitalia</b><span class="h">Yamaha R7 · Euro 5</span><span class="h">roadsitalia.com</span><span class="go">Tap to shop</span></a>
       </div>
   </div>
 </div>
