@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from 'fs';
 const P = 'privacy/index.html';
 let pol = readFileSync(P, 'utf8');
 const KNOWN = { 'cloud.umami.is': 'umami', 'fonts.googleapis.com': 'Google Fonts', 'fonts.gstatic.com': 'Google Fonts', 'api.emailjs.com': 'EmailJS', 'cdn.jsdelivr.net': 'EmailJS' };
-const files = ['index.html', 'boots/index.html', 'gear/index.html'].filter(existsSync);
+const files = ['index.html', 'boots/index.html', 'gear/index.html', 'request/index.html'].filter(existsSync);
 const hosts = new Set(); let html = '';
 for (const f of files) {
   const h = readFileSync(f, 'utf8'); html += h;
@@ -19,7 +19,7 @@ for (const h of hosts) {
   if (!pol.toLowerCase().includes(term.toLowerCase())) { console.log('WARNUNG Privacy:', h, `(${term}) fehlt in der Policy`); warn++; }
 }
 // verlinkte Plattformen / Affiliate-Links müssen erwähnt sein
-const LINKED = [['collabs.shop', 'affiliate'], ['instagram.com', 'Instagram'], ['ig.me', 'Instagram'], ['tiktok.com', 'TikTok'], ['nina.instynct.ch/request', 'EmailJS']];
+const LINKED = [['collabs.shop', 'affiliate'], ['instagram.com', 'Instagram'], ['ig.me', 'Instagram'], ['tiktok.com', 'TikTok'], ['/request/', 'EmailJS']];
 for (const [host, term] of LINKED) if (html.includes(host) && !pol.toLowerCase().includes(term.toLowerCase())) { console.log('WARNUNG Privacy: Links zu', host, `(${term}) nicht erwähnt`); warn++; }
 console.log('Privacy geprüft:', [...hosts].join(', ') || '-', warn ? `(${warn} Warnung(en))` : '(alles abgedeckt)');
 const M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
