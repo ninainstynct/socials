@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy</title>
+<!-- All texts come from ../content.js (sections "privacy" and "request"). You don't need to edit this file. -->
+<script src="../content.js"></script>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 800;font-display:swap;src:url(../assets/fonts/InterTight-latin.woff2) format("woff2")}
+:root{--bg:#121212;--line:#2b2b2b;--ink:#ece8e2;--soft:#9b968f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,5vw,56px) max(5vw,18px) 70px}
+a{color:var(--ink)}.back{color:var(--soft);text-decoration:none;font-size:14px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.03em;margin:22px 0 6px;font-weight:800}
+.upd{color:var(--soft);font-size:14px;margin:0 0 30px}
+h2{font-size:19px;margin:34px 0 8px;letter-spacing:-.01em}p,li{color:#cfcac3}ul{padding-left:20px}
+</style></head><body><div class="wrap">
+<a class="back" href="../">← Back</a>
+<h1>Privacy Policy</h1><p class="upd" id="upd"></p>
+<div id="txt"></div>
+</div>
+<script>
+(()=>{const D=window.MEDIAKIT||{},V=D.privacy||{},Q=D.request||{};
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const O=esc(V.owner||'the owner of this website'),M=esc(V.email||''),C=esc(V.country||'');
+const H=V.host||(/netlify\.app$/.test(location.hostname)?'Netlify, Inc. (USA)':/github\.io$/.test(location.hostname)?'GitHub, Inc. (USA) via GitHub Pages':'my web hosting provider');
+const mode=Q.sendWith==='emailjs'?'emailjs':Q.sendWith==='netlify'?'netlify':'mail';
+document.getElementById('upd').textContent='Last updated: '+(V.updated||'');
+const DATA='(name, brand, e-mail, website or socials, product, timeframe, type of collaboration, budget and message)';
+const form=mode==='netlify'?`<p>When you submit the collaboration request form, your details ${DATA} are sent to me via <b>Netlify Forms</b>, a service of Netlify, Inc. (USA). Netlify stores the request in my account and notifies me by e-mail. I only use your details to answer your request and plan a possible collaboration.</p>`
+:mode==='emailjs'?`<p>When you submit the collaboration request form, your details ${DATA} are sent to my inbox via <b>EmailJS</b> (EmailJS Pte. Ltd., Singapore), and you receive a confirmation by e-mail. I only use your details to answer your request and plan a possible collaboration.</p>`
+:`<p>The request form does not send anything by itself. It copies your details and opens your own e-mail app, so you decide what you send me.</p>`;
+document.getElementById('txt').innerHTML=`
+<h2>Who is responsible</h2><p>This website is run by ${O}${C?' ('+C+')':''}. Contact: <a href="mailto:${M}">${M}</a></p>
+<h2>Hosting</h2><p>This website is hosted by <b>${esc(H)}</b>. When you open a page, the host automatically processes technical data such as your IP address, browser type and the time of access, to deliver the page and keep it secure. This data may be processed in the USA.</p>
+<h2>Request form</h2>${form}<p>I keep requests for as long as needed to answer them and for the duration of a collaboration, and delete them afterwards, unless the law requires me to keep them.</p>
+<h2>No tracking</h2><p>This website uses no cookies, no advertising and no analytics tools.</p>
+<h2>Links to other websites</h2><p>This website links to social networks and shops. When you follow a link, the privacy policy of that website applies.</p>
+<h2>Your rights</h2><p>You can ask me at any time which data I hold about you, and have it corrected or deleted. Just write to <a href="mailto:${M}">${M}</a>. You can also complain to the data protection authority in your country.</p>`;
+document.title='Privacy Policy'+(D.profile&&D.profile.handle?' · '+D.profile.handle:'');
+})();
+</script></body></html>
