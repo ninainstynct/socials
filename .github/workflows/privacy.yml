@@ -1,4 +1,4 @@
-name: Privacy Policy prüfen
+name: Zahlen und Privacy Policy aktualisieren
 on:
   schedule:
     - cron: '23 4 * * *'   # täglich ca. 5 Uhr Schweizer Zeit
@@ -14,12 +14,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Follower-Zahlen aktualisieren
+        run: node scripts/update-numbers.mjs
       - name: Privacy Policy prüfen und Datum setzen
         run: node scripts/privacy-check.mjs
       - name: Speichern
         run: |
           git config user.name "socials-bot"
           git config user.email "socials-bot@users.noreply.github.com"
-          git add privacy/index.html
-          git diff --cached --quiet || git commit -m "Privacy-Datum aktualisiert"
+          git add privacy/index.html index.html
+          git diff --cached --quiet || git commit -m "Zahlen und Privacy-Datum aktualisiert"
           git push
