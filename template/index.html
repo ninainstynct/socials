@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Media Kit · Website Template · INSTYNCT</title>
+<meta name="description" content="An animated media kit website for creators. Show brands your reach, audience and content. Edit one file, put it online for free.">
+<meta property="og:title" content="Creator Media Kit · Website Template">
+<meta property="og:description" content="An animated media kit that feels like a website, not a PDF.">
+<meta property="og:image" content="https://socials.instynct.ch/template/img/og.jpg">
+<meta property="og:url" content="https://socials.instynct.ch/template/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="220868e6-6687-4940-bc98-69cd70214d92" data-domains="socials.instynct.ch" data-do-not-track="true"></script>
+<style>
+@font-face{font-family:"Inter Tight";font-weight:300 800;font-display:swap;src:url(img/InterTight-latin.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#121212;--panel:#1a1a1a;--line:rgba(255,255,255,.1);--ink:#ece8e2;--soft:#9b968f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:sticky;top:0;z-index:20;background:rgba(18,18,18,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav img{height:15px;display:block}
+.buy{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#121212;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;font-size:16px;transition:transform .2s,box-shadow .2s}
+.buy:hover{transform:translateY(-1px);box-shadow:0 0 28px rgba(236,232,226,.25)}
+.buy.sm{padding:9px 18px;font-size:14.5px}
+.buy s{text-decoration:none;opacity:.55;font-weight:500}
+header{position:relative;padding:72px 0 40px;overflow:hidden}
+.fog{position:absolute;left:0;right:0;height:520px;background-repeat:repeat-x;background-size:auto 100%;pointer-events:none;opacity:.45}
+.fog.a{top:-120px;background-image:url(img/fog2.webp);animation:dr 90s linear infinite}
+.fog.b{top:360px;background-image:url(img/fog1.webp);opacity:.35;animation:dr 120s linear infinite reverse}
+@keyframes dr{to{background-position:-2000px 0}}
+@media(prefers-reduced-motion:reduce){.fog{animation:none}}
+header .in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+h1{font-size:clamp(44px,6.4vw,82px);line-height:1;letter-spacing:-.04em;font-weight:800;margin:0 0 20px}
+.lead{font-size:clamp(18px,1.6vw,21px);color:#cfcac3;margin:0 0 30px;max-width:30em}
+.meta{margin:16px 0 0;font-size:14.5px;color:var(--soft)}
+.hero img{width:100%;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+section{padding:70px 0}
+h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+.sub{color:var(--soft);margin:0 0 34px;max-width:36em}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 18px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 min(820px,86vw);margin:0;scroll-snap-align:center}
+.gal img{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
+.gal figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.gnav{display:flex;gap:10px;margin-top:8px}
+.gnav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+.gnav button:focus-visible,.buy:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(180deg,#1c1c1c,#161616);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card b{display:block;font-size:19px;margin-bottom:6px}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps .card{counter-increment:s}
+.steps .card::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:15px;margin-bottom:16px}
+.price{text-align:center;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:#151515;padding:60px 24px}
+.price .fog{top:auto;bottom:-260px;opacity:.4}
+.price>*:not(.fog){position:relative}
+.big{font-size:clamp(56px,8vw,92px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:8px 0 6px}
+.price ul{list-style:none;padding:0;margin:22px auto 30px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;color:#cfcac3;font-size:15.5px}
+.price li::before{content:"✓  ";color:var(--ink)}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 34px 16px 0;font-weight:700;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;font-weight:400;color:var(--soft);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--soft);max-width:44em}
+.thx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(8,8,8,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.thx[hidden]{display:none}.thxc{max-width:460px;text-align:center;background:#171717;border:1px solid var(--line);border-radius:24px;padding:36px 28px;box-shadow:0 40px 100px rgba(0,0,0,.6)}.thxc b{font-size:32px;letter-spacing:-.02em;display:block;margin-bottom:10px}.thxc p{color:#cfcac3;margin:0 0 14px}.thxc p b{display:inline;font-size:inherit;letter-spacing:0}.thxc .buy{margin-top:10px;border:0;cursor:pointer;font:inherit;font-weight:700}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--soft);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--soft)}
+@media(max-width:860px){header .in{grid-template-columns:minmax(0,1fr)}header{padding-top:44px}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}nav img{height:13px}section{padding:54px 0}}
+</style>
+</head>
+<body>
+<nav><div class="in"><img src="img/logo.svg" alt="INSTYNCT"><a class="buy sm js-buy" data-umami-event="Template: Buy (nav)" href="#price">Buy · $19.99</a></div></nav>
+
+<div class="thx" id="thx" hidden><div class="thxc"><b>Thank you! 🤍</b><p>Your order went through. You find your download in the e-mail from Polar and any time in your Polar customer portal.</p><p>Open <b>START-HERE.html</b> first, it guides you step by&nbsp;step.</p><button type="button" class="buy" id="thxClose">Got it</button></div></div>
+<header>
+ <div class="fog a"></div><div class="fog b"></div>
+ <div class="in">
+  <div>
+   <h1>Creator Media Kit</h1>
+   <p class="lead">An animated media kit that feels like a website, not a PDF. Show brands your reach, audience and content in one page they actually enjoy scrolling.</p>
+   <a class="buy js-buy" data-umami-event="Template: Buy (hero)" href="#price">Get the template <s>$19.99</s></a>
+   <p class="meta">Instant download · One-time payment · No monthly fees</p>
+  </div>
+  <div class="hero"><img src="img/hero.jpg" alt="Media kit template on a laptop and a phone"></div>
+ </div>
+</header>
+
+<section id="inside">
+ <div class="in">
+  <h2>What's inside</h2>
+  <p class="sub">Every section is ready to go. Swap in your photos, numbers and words.</p>
+  <div class="gal" id="gal"></div>
+  <div class="gnav"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div>
+ </div>
+</section>
+
+<section>
+ <div class="in">
+  <h2>Made to win brand deals</h2>
+  <p class="sub">Everything brands look for, in the order they look for it.</p>
+  <div class="feat" id="feat"></div>
+ </div>
+</section>
+
+<section>
+ <div class="in">
+  <h2>Online in three steps</h2>
+  <p class="sub">No coding. Works on a computer and on an iPad.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section id="price">
+ <div class="in">
+  <div class="price">
+   <div class="fog a"></div>
+   <h2>Creator Media Kit</h2>
+   <div class="big">$19.99</div>
+   <p class="sub" style="margin:0 auto">One-time payment. Yours to keep.</p>
+   <ul><li>Full website template</li><li>Request form and privacy page</li><li>Guide in English and German</li><li>Free hosting</li></ul>
+   <a class="buy js-buy" id="buyMain" data-umami-event="Template: Buy (price)" href="#price">Buy now</a>
+   <p class="meta">Secure checkout by Polar. Taxes are handled for you.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="in">
+  <h2>Questions</h2>
+  <div id="faq" style="margin-top:24px"></div>
+ </div>
+</section>
+
+<footer><div class="in"><span>© 2026 INSTYNCT</span><a href="https://socials.instynct.ch/privacy/">Privacy Policy</a></div></footer>
+
+<script>
+{
+/* Paste the Polar checkout link here. While it's empty, the buttons scroll to the price. */
+const CHECKOUT = 'https://buy.polar.sh/polar_cl_Idp4DbtcprhIMZqTOvGZaj1PQpmlblASi8atz0p9nOo';
+
+const shots = [
+ ['02-reach', 'Reach: followers, views and engagement count up as brands scroll.'],
+ ['03-audience', 'Audience: gender, age groups and top countries.'],
+ ['04-content', 'Content: your best reels in a real phone, tap to play.'],
+ ['05-content-areas', 'Content areas: a 3D card deck that flips to show examples.'],
+ ['06-request-form', 'Request form: brands send budget, timeframe and idea straight to you.'],
+ ['07-about', 'About you: photos to tap, your topics and your story.'],
+ ['08-easy-setup', 'One file to edit, free hosting, guide in English and German.']
+];
+const feats = [
+ ['Animated, not static', 'Numbers count up, bars grow, a 3D photo ring turns. It feels alive.'],
+ ['Phone-first', 'Looks great on the phone where most brand managers open links.'],
+ ['Built-in request form', 'Brands pick budget, timeframe and type. You get it all in one e-mail.'],
+ ['Your look', 'Change colours, photos and every word. Translate the labels to any language.'],
+ ['Privacy page included', 'A simple privacy policy that fills in your name and e-mail.'],
+ ['Yours forever', 'Pay once, host it for free, update it whenever your numbers grow.']
+];
+const steps = [
+ ['Download', 'Buy and download the ZIP right away.'],
+ ['Make it yours', 'Open content.js and change the texts, numbers and photos. The guide shows every step.'],
+ ['Go live', 'Upload it for free to GitHub Pages or Netlify and send your link to brands.']
+];
+const faq = [
+ ['Do I need to know how to code?', 'No. You only change text between quotation marks in one file. The step-by-step guide is in English and German.'],
+ ['Does it cost anything per month?', 'No. You pay once. GitHub Pages and Netlify host it for free.'],
+ ['Can I use my own domain?', 'Yes. The guide shows how to connect a domain like yourname.com.'],
+ ['Do my Instagram numbers update by themselves?', 'No, you type your numbers in, so you decide what brands see. Updating takes a minute.'],
+ ['Can I change the language?', 'Yes. Every word on the page, including small labels, can be translated in the same file.'],
+ ['How many media kits can I make?', 'One purchase is for one creator and one media kit.']
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('gal').innerHTML = shots.map(([f, c]) => `<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+document.getElementById('feat').innerHTML = feats.map(([t, p]) => `<div class="card"><b>${esc(t)}</b><p>${esc(p)}</p></div>`).join('');
+document.getElementById('steps').innerHTML = steps.map(([t, p]) => `<div class="card"><b>${esc(t)}</b><p>${esc(p)}</p></div>`).join('');
+document.getElementById('faq').innerHTML = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+const g = document.getElementById('gal');
+const step = d => { const f = g.querySelector('figure'); g.scrollBy({ left: d * (f.offsetWidth + 18), behavior: 'smooth' }) };
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+g.tabIndex = 0;
+g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1) });
+
+if (/[?&]thanks\b/.test(location.search)) { const t = document.getElementById('thx'); t.hidden = false; document.getElementById('thxClose').onclick = () => { t.hidden = true; history.replaceState(null, '', location.pathname) } }
+if (CHECKOUT) document.querySelectorAll('.js-buy').forEach(a => a.href = CHECKOUT);
+}
+</script>
+</body>
+</html>
