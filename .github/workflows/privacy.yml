@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -24,4 +26,4 @@ jobs:
           git config user.email "socials-bot@users.noreply.github.com"
           git add privacy/index.html index.html
           git diff --cached --quiet || git commit -m "Zahlen und Privacy-Datum aktualisiert"
-          git push
+          git push origin HEAD:main
