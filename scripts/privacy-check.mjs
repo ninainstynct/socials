@@ -19,7 +19,7 @@ for (const h of hosts) {
   if (!pol.toLowerCase().includes(term.toLowerCase())) { console.log('WARNUNG Privacy:', h, `(${term}) fehlt in der Policy`); warn++; }
 }
 // verlinkte Plattformen / Affiliate-Links müssen erwähnt sein
-const LINKED = [['collabs.shop', 'affiliate'], ['instagram.com', 'Instagram'], ['ig.me', 'Instagram'], ['tiktok.com', 'TikTok'], ['/request/', 'EmailJS']];
+const LINKED = [['collabs.shop', 'affiliate'], ['amotopart.com', 'UpPromote'], ['instagram.com', 'Instagram'], ['ig.me', 'Instagram'], ['tiktok.com', 'TikTok'], ['/request/', 'EmailJS']];
 for (const [host, term] of LINKED) if (html.includes(host) && !pol.toLowerCase().includes(term.toLowerCase())) { console.log('WARNUNG Privacy: Links zu', host, `(${term}) nicht erwähnt`); warn++; }
 console.log('Privacy geprüft:', [...hosts].join(', ') || '-', warn ? `(${warn} Warnung(en))` : '(alles abgedeckt)');
 const M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
