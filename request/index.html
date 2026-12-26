@@ -98,7 +98,7 @@ ${row('Name',v.name)}${row('Brand',v.brand)}${row('E-mail',v.email)}${row('Websi
 </table></td></tr></table>`};
 /* EmailJS (Ninas Konto, öffentliche IDs). Leer = Fallback Kopieren + Mail-App */
 const EJ={service:'service_jirtja6',tplNina:'template_hrqzjvf',tplBrand:'template_z57kz8g',key:'kn_jxYIoIOSrcyjMV'};
-/* Einzelne Felder: die Vorlagen bei EmailJS setzen sie mit {{feld}} ein (dort automatisch entschärft). html bleibt nur, bis beide Vorlagen umgestellt sind. */
+/* Einzelne Felder: die Vorlagen bei EmailJS setzen sie mit {{feld}} ein (dort automatisch entschärft). html ist nur noch reiner Text als Reserve für Ninas Vorlage; das Aussehen der Mails steht bei EmailJS. */
 const flds=v=>({name:v.name,brand:v.brand,email:v.email,web:v.web,timeframe:v.time,product:v.product,type:v.type,budget:v.budget,message:v.message,mediakit:SOCIALS?'':'1'});
 const ejSend=(tpl,params)=>fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.service,template_id:tpl,user_id:EJ.key,template_params:params})}).then(r=>{if(!r.ok)throw new Error('EmailJS '+r.status);return r});
 const SOC=`<a href="https://www.instagram.com/nina.instynct" style="color:#ece8e2;text-decoration:none;font-weight:600;white-space:nowrap;">Instagram</a>&nbsp;&nbsp;&nbsp; <a href="https://www.tiktok.com/@nina.instynct" style="color:#ece8e2;text-decoration:none;font-weight:600;white-space:nowrap;">TikTok</a>&nbsp;&nbsp;&nbsp; <a href="https://www.tiktok.com/@nina.muaythai" style="color:#ece8e2;text-decoration:none;font-weight:600;white-space:nowrap;">TikTok Muay Thai</a>`;
@@ -126,8 +126,8 @@ f.addEventListener('change',()=>{if(f.querySelector('.bad,.err'))check(val())});
 f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v)){(f.querySelector('.err')||f.querySelector('.bad input'))?.focus();return}if(performance.now()-T0<2500){msg.textContent='One moment please, then tap Send again.';return}const SP=!!$('zq7k').value;const h=html(v),t=text(v);
  if(!EJ.service||!EJ.key||!EJ.tplNina)return legacy(v,h,t);
  busy=true;const sb=f.querySelector('button[type=submit]');sb.disabled=true;sb.textContent='Sending…';msg.textContent='';
- ejSend(EJ.tplNina,{...flds(v),subject:(SP?'[Spam?] ':'')+'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:h,text:t})
- .then(()=>{const c=EJ.tplBrand&&!SP?ejSend(EJ.tplBrand,{...flds(v),subject:'Your collaboration request has arrived',to_email:v.email,to_name:v.name,reply_to:'nina@instynct.ch',html:confirm(v)}).catch(()=>{}):Promise.resolve();return c})
+ ejSend(EJ.tplNina,{...flds(v),subject:(SP?'[Spam?] ':'')+'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:esc(t)})
+ .then(()=>{const c=EJ.tplBrand&&!SP?ejSend(EJ.tplBrand,{...flds(v),to_email:v.email}).catch(()=>{}):Promise.resolve();return c})
  .then(()=>showDone(v))
  .catch(()=>{busy=false;sb.disabled=false;sb.textContent='Send request';msg.textContent='Sending failed. Please try again, or write to nina@instynct.ch.'})});
 $('again').addEventListener('click',()=>{const v=val();if(check(v))mail(v,'')});
