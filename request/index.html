@@ -17,7 +17,7 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:
 .intro{color:var(--soft);margin:0;max-width:60%;font-size:15px}
 form{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
-label,.lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}label b,.req b{color:var(--ink)}.f>label,.f>.lab{color:var(--ink)}.f.opt>label,.f.opt>.lab{color:var(--soft)}.f label i,.f .lab i{font-style:normal;font-weight:500;letter-spacing:.04em;text-transform:none;margin-left:4px}.req{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft)}.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+label,.lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}label b,.req b{color:var(--ink)}.f>label,.f>.lab{color:var(--ink)}.f.opt>label,.f.opt>.lab{color:var(--soft)}.f label i,.f .lab i{font-style:normal;font-weight:500;letter-spacing:.04em;text-transform:none;margin-left:4px}.req{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft)}.cap{grid-column:1/-1;min-height:78px}.cap[hidden]{display:none}.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;width:100%;-webkit-appearance:none;appearance:none}
 input:focus,textarea:focus{border-color:#9b968f;box-shadow:0 0 0 3px rgba(236,232,226,.12)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -66,6 +66,7 @@ textarea{min-height:150px;resize:vertical}
   <label class="chip"><input type="radio" name="b" value="Under 500"><span>Under 500</span></label><label class="chip"><input type="radio" name="b" value="500 – 1,000"><span>500 – 1,000</span></label><label class="chip"><input type="radio" name="b" value="1,000 – 2,500"><span>1,000 – 2,500</span></label><label class="chip"><input type="radio" name="b" value="2,500+"><span>2,500+</span></label><label class="chip"><input type="radio" name="b" value="other"><span>Other</span></label><input class="oth" id="budOther" maxlength="100" aria-label="Other budget"></div></div>
  <div class="f full" id="fCur" role="radiogroup" aria-labelledby="fCurL"><span class="lab" id="fCurL">Currency <b>*</b></span><div class="cur" id="cur"><label class="chip"><input type="radio" name="c" value="CHF"><span>CHF</span></label><label class="chip"><input type="radio" name="c" value="EUR"><span>EUR</span></label><label class="chip"><input type="radio" name="c" value="USD"><span>USD</span></label><label class="chip"><input type="radio" name="c" value="other"><span>Other</span></label><input id="curOther" maxlength="30" aria-label="Other currency"></div></div>
  <div class="f full" id="fMsg"><label for="message">Message <b>*</b></label><textarea id="message" required></textarea></div>
+ <div class="cap" id="cap" hidden></div>
  <div class="acts"><button class="btn pri" type="submit">Send request</button></div>
  <p class="msg" id="msg" aria-live="polite"></p>
  <div class="paste" id="paste" hidden><b>Almost done ✓</b><span>Your request is copied. In the e-mail that opens, tap and hold the empty text field, choose <b>Paste</b> and send it.</span><button class="btn" type="button" id="again">Open e-mail again</button></div>
@@ -97,9 +98,17 @@ ${row('Name',v.name)}${row('Brand',v.brand)}${row('E-mail',v.email)}${row('Websi
 <tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:14px;line-height:22px;color:#918c85;text-align:right;">Sent via socials.instynct.ch/request</td></tr>
 </table></td></tr></table>`};
 /* EmailJS (Ninas Konto, öffentliche IDs). Leer = Fallback Kopieren + Mail-App */
-const EJ={service:'service_jirtja6',tplNina:'template_hrqzjvf',tplBrand:'template_z57kz8g',key:'kn_jxYIoIOSrcyjMV'};
+const EJ={service:'service_jirtja6',tplNina:'template_hrqzjvf',tplBrand:'template_z57kz8g',key:'kn_jxYIoIOSrcyjMV',captcha:''};
 /* Einzelne Felder: die Vorlagen bei EmailJS setzen sie mit {{feld}} ein (dort automatisch entschärft). html ist nur noch reiner Text als Reserve für Ninas Vorlage; das Aussehen der Mails steht bei EmailJS. */
 const flds=v=>({name:v.name,brand:v.brand,email:v.email,web:v.web,timeframe:v.time,product:v.product,type:v.type,budget:v.budget,message:v.message,mediakit:SOCIALS?'':'1'});
+/* "I'm not a robot" (reCAPTCHA v2). Wird erst geladen, wenn jemand das Formular benutzt. captcha leer = aus.
+   EmailJS prüft das Häkchen (g-recaptcha-response) und verschickt die Bestätigung an die Brand selbst (Auto-Reply der Vorlage tplNina). */
+let capId=null,capLoad=false;
+const capInit=()=>{if(!EJ.captcha||capLoad)return;capLoad=true;$('cap').hidden=false;
+ window.capReady=()=>{capId=grecaptcha.render('cap',{sitekey:EJ.captcha,theme:'dark',size:$('cap').clientWidth<304?'compact':'normal',callback:()=>{msg.textContent=''}})};
+ const s=document.createElement('script');s.src='https://www.google.com/recaptcha/api.js?onload=capReady&render=explicit&hl=en';s.async=true;s.onerror=()=>{capLoad=false;s.remove();msg.textContent='The robot check could not be loaded. Please try again, or write to nina@instynct.ch.'};document.head.appendChild(s)};
+f.addEventListener('focusin',capInit);f.addEventListener('pointerdown',capInit);
+const capToken=()=>capId===null?'':grecaptcha.getResponse(capId);
 const ejSend=(tpl,params)=>fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.service,template_id:tpl,user_id:EJ.key,template_params:params})}).then(r=>{if(!r.ok)throw new Error('EmailJS '+r.status);return r});
 const SOC=`<a href="https://www.instagram.com/nina.instynct" style="color:#ece8e2;text-decoration:none;font-weight:600;white-space:nowrap;">Instagram</a>&nbsp;&nbsp;&nbsp; <a href="https://www.tiktok.com/@nina.instynct" style="color:#ece8e2;text-decoration:none;font-weight:600;white-space:nowrap;">TikTok</a>&nbsp;&nbsp;&nbsp; <a href="https://www.tiktok.com/@nina.muaythai" style="color:#ece8e2;text-decoration:none;font-weight:600;white-space:nowrap;">TikTok Muay Thai</a>`;
 const HEAD=(gap=true)=>{const im=(n,a)=>`<td width="20%" style="padding:0 3px;" valign="top"><img src="https://socials.instynct.ch/img/mail/t${n}.jpg?v=3" width="104" alt="${a}" style="display:block;width:100%;height:auto;border-radius:12px;border:0;"></td>`;
@@ -123,13 +132,13 @@ const legacy=(v,h,t)=>{if(navigator.clipboard&&window.ClipboardItem){navigator.c
 let busy=false;if(EJ.service&&EJ.key&&EJ.tplNina)$('note').innerHTML='Your request is sent directly to me, and you will receive a confirmation by e-mail.<br>Your data is handled as described in my <a href="https://socials.instynct.ch/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.';
 const showDone=v=>{$('okName').textContent=v.name;$('dhead').innerHTML='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto;font-family:inherit;color:#ece8e2">'+HEAD(false)+'</table>';document.querySelector('.head').hidden=true;f.hidden=true;$('done').hidden=false;scrollTo({top:0,behavior:'smooth'})};
 f.addEventListener('change',()=>{if(f.querySelector('.bad,.err'))check(val())});f.addEventListener('input',()=>{if(f.querySelector('.err'))check(val())});
-f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v)){(f.querySelector('.err')||f.querySelector('.bad input'))?.focus();return}if(performance.now()-T0<2500){msg.textContent='One moment please, then tap Send again.';return}const SP=!!$('zq7k').value;const h=html(v),t=text(v);
+f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v)){(f.querySelector('.err')||f.querySelector('.bad input'))?.focus();return}if(performance.now()-T0<2500){msg.textContent='One moment please, then tap Send again.';return}if(EJ.captcha&&!capToken()){capInit();msg.textContent='Please tick "I’m not a robot" first.';return}const SP=!!$('zq7k').value;const h=html(v),t=text(v);
  if(!EJ.service||!EJ.key||!EJ.tplNina)return legacy(v,h,t);
  busy=true;const sb=f.querySelector('button[type=submit]');sb.disabled=true;sb.textContent='Sending…';msg.textContent='';
- ejSend(EJ.tplNina,{...flds(v),subject:(SP?'[Spam?] ':'')+'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:esc(t)})
+ ejSend(EJ.tplNina,{...flds(v),subject:(SP?'[Spam?] ':'')+'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:esc(t),...(EJ.captcha?{to_email:v.email,'g-recaptcha-response':capToken()}:{})})
  .then(()=>{const c=EJ.tplBrand&&!SP?ejSend(EJ.tplBrand,{...flds(v),to_email:v.email}).catch(()=>{}):Promise.resolve();return c})
  .then(()=>showDone(v))
- .catch(()=>{busy=false;sb.disabled=false;sb.textContent='Send request';msg.textContent='Sending failed. Please try again, or write to nina@instynct.ch.'})});
+ .catch(()=>{if(capId!==null)grecaptcha.reset(capId);busy=false;sb.disabled=false;sb.textContent='Send request';msg.textContent='Sending failed. Please try again, or write to nina@instynct.ch.'})});
 $('again').addEventListener('click',()=>{const v=val();if(check(v))mail(v,'')});
 $('copy')&&$('copy').addEventListener('click',async()=>{const v=val();if(!check(v))return;const t=text(v);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
  msg.textContent='Copied. Paste it into an e-mail to nina@instynct.ch.'});
