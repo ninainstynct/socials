@@ -98,11 +98,11 @@ ${row('Name',v.name)}${row('Brand',v.brand)}${row('E-mail',v.email)}${row('Websi
 <tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:14px;line-height:22px;color:#918c85;text-align:right;">Sent via socials.instynct.ch/request</td></tr>
 </table></td></tr></table>`};
 /* EmailJS (Ninas Konto, öffentliche IDs). Leer = Fallback Kopieren + Mail-App */
-const EJ={service:'service_jirtja6',tplNina:'template_hrqzjvf',tplBrand:'template_z57kz8g',key:'kn_jxYIoIOSrcyjMV',captcha:'6Le6MFIuAAAAAKqQ8pUxorpJ6x9TN0bLRklDjA9T'};
+const EJ={service:'service_jirtja6',tplNina:'template_hrqzjvf',key:'kn_jxYIoIOSrcyjMV',captcha:'6Le6MFIuAAAAAKqQ8pUxorpJ6x9TN0bLRklDjA9T'};
 /* Einzelne Felder: die Vorlagen bei EmailJS setzen sie mit {{feld}} ein (dort automatisch entschärft). html ist nur noch reiner Text als Reserve für Ninas Vorlage; das Aussehen der Mails steht bei EmailJS. */
 const flds=v=>({name:v.name,brand:v.brand,email:v.email,web:v.web,timeframe:v.time,product:v.product,type:v.type,budget:v.budget,message:v.message,mediakit:SOCIALS?'':'1'});
 /* "I'm not a robot" (reCAPTCHA v2). Wird erst geladen, wenn jemand das Formular benutzt. captcha leer = aus.
-   EmailJS prüft das Häkchen (g-recaptcha-response) und verschickt die Bestätigung an die Brand selbst (Auto-Reply der Vorlage tplNina). */
+   EmailJS prüft das Häkchen (g-recaptcha-response) und verschickt die Bestätigung an die Brand selbst (Auto-Reply der Vorlage tplNina -> template_z57kz8g, an to_email). Bei Spam-Verdacht geht sie an Nina statt an den Absender. */
 let capId=null,capLoad=false;
 const capInit=()=>{if(!EJ.captcha||capLoad)return;capLoad=true;$('cap').hidden=false;
  window.capReady=()=>{capId=grecaptcha.render('cap',{sitekey:EJ.captcha,theme:'dark',size:$('cap').clientWidth<304?'compact':'normal',callback:()=>{msg.textContent=''}})};
@@ -135,8 +135,7 @@ f.addEventListener('change',()=>{if(f.querySelector('.bad,.err'))check(val())});
 f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v)){(f.querySelector('.err')||f.querySelector('.bad input'))?.focus();return}if(performance.now()-T0<2500){msg.textContent='One moment please, then tap Send again.';return}if(EJ.captcha&&!capToken()){capInit();msg.textContent='Please tick "I’m not a robot" first.';return}const SP=!!$('zq7k').value;const h=html(v),t=text(v);
  if(!EJ.service||!EJ.key||!EJ.tplNina)return legacy(v,h,t);
  busy=true;const sb=f.querySelector('button[type=submit]');sb.disabled=true;sb.textContent='Sending…';msg.textContent='';
- ejSend(EJ.tplNina,{...flds(v),subject:(SP?'[Spam?] ':'')+'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:esc(t),...(EJ.captcha?{to_email:v.email,'g-recaptcha-response':capToken()}:{})})
- .then(()=>{const c=EJ.tplBrand&&!SP?ejSend(EJ.tplBrand,{...flds(v),to_email:v.email}).catch(()=>{}):Promise.resolve();return c})
+ ejSend(EJ.tplNina,{...flds(v),subject:(SP?'[Spam?] ':'')+'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:esc(t),...(EJ.captcha?{to_email:SP?'nina@instynct.ch':v.email,'g-recaptcha-response':capToken()}:{})})
  .then(()=>showDone(v))
  .catch(()=>{if(capId!==null)grecaptcha.reset(capId);busy=false;sb.disabled=false;sb.textContent='Send request';msg.textContent='Sending failed. Please try again, or write to nina@instynct.ch.'})});
 $('again').addEventListener('click',()=>{const v=val();if(check(v))mail(v,'')});
