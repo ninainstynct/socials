@@ -98,7 +98,7 @@ ${row('Name',v.name)}${row('Brand',v.brand)}${row('E-mail',v.email)}${row('Websi
 <tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:14px;line-height:22px;color:#918c85;text-align:right;">Sent via socials.instynct.ch/request</td></tr>
 </table></td></tr></table>`};
 /* EmailJS (Ninas Konto, öffentliche IDs). Leer = Fallback Kopieren + Mail-App */
-const EJ={service:'service_jirtja6',tplNina:'template_hrqzjvf',tplBrand:'template_z57kz8g',key:'kn_jxYIoIOSrcyjMV',captcha:''};
+const EJ={service:'service_jirtja6',tplNina:'template_hrqzjvf',tplBrand:'template_z57kz8g',key:'kn_jxYIoIOSrcyjMV',captcha:'6Le6MFIuAAAAAKqQ8pUxorpJ6x9TN0bLRklDjA9T'};
 /* Einzelne Felder: die Vorlagen bei EmailJS setzen sie mit {{feld}} ein (dort automatisch entschärft). html ist nur noch reiner Text als Reserve für Ninas Vorlage; das Aussehen der Mails steht bei EmailJS. */
 const flds=v=>({name:v.name,brand:v.brand,email:v.email,web:v.web,timeframe:v.time,product:v.product,type:v.type,budget:v.budget,message:v.message,mediakit:SOCIALS?'':'1'});
 /* "I'm not a robot" (reCAPTCHA v2). Wird erst geladen, wenn jemand das Formular benutzt. captcha leer = aus.
